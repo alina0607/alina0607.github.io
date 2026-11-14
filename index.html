@@ -9,10 +9,10 @@
   <meta property="og:description" content="Transformers trained from scratch, generative models, and the held-out evaluations that show what they learned.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alina0607.github.io/">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,15 +34,14 @@
 
 <!-- ── Hero ────────────────────────────────────────── -->
 <section id="hero">
+  <div class="hero-bg" aria-hidden="true"><b></b><i></i></div>
   <div class="container">
     <div class="hero-grid">
       <div>
-        <div class="hero-id">
-          <img src="images/avatar-320.webp" alt="Portrait of Alina Chuang" width="44" height="44">
-          <div class="who">
-            <b>Huiyu (Alina) Chuang</b>
-            <span>Machine Learning Engineer · Redmond, WA</span>
-          </div>
+        <div class="hero-badge">
+          <img src="images/avatar-320.webp" alt="Portrait of Alina Chuang" width="28" height="28">
+          <span><b>Alina Chuang</b> · ML Engineer at Autar</span>
+          <span class="dot" title="Open to ML and AI engineering roles"></span>
         </div>
         <h1 class="hero-title">I train transformers from scratch, then measure what they <em>actually</em> learned.</h1>
         <p class="hero-bio">
@@ -59,6 +58,7 @@
       </div>
 
       <figure class="specimen">
+        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>brush-gpt · sample.webp</span><span class="live">sampling</span></div>
         <div class="specimen-plate">
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-final.webp">
@@ -696,5 +696,16 @@
   </div>
 </footer>
 
+<script>
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('js');
+    var els = document.querySelectorAll('.case, .tile, .xp, .rec-card, .fact, .kv, .edu-grid > div, .contact-box, .sec-head');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    els.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+  })();
+</script>
 </body>
 </html>
