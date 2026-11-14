@@ -3,333 +3,543 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alina Chuang — ML Engineer</title>
-  <meta name="description" content="Machine Learning Engineer at Autar. M.S. Computer Science at DigiPen, researching large language models from scratch. Deep learning, neural networks, and applied AI systems.">
+  <title>Alina Chuang — Machine Learning Engineer</title>
+  <meta name="description" content="Machine Learning Engineer at Autar and M.S. researcher at DigiPen. Transformers trained from scratch, generative models, and the held-out evaluations that show what they learned.">
+  <meta property="og:title" content="Alina Chuang — Machine Learning Engineer">
+  <meta property="og:description" content="Transformers trained from scratch, generative models, and the held-out evaluations that show what they learned.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alina0607.github.io/">
+  <meta name="color-scheme" content="light dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ── Navigation ──────────────────────────────────── -->
-<nav>
+<nav aria-label="Primary">
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">Alina Chuang</a>
-    <ul class="nav-links">
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#recommendations">Recommendations</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#education">Education</a></li>
-    </ul>
+    <div class="nav-links">
+      <a href="#projects">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#recommendations">Recommendations</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </div>
   </div>
 </nav>
+
+<main>
 
 <!-- ── Hero ────────────────────────────────────────── -->
 <section id="hero">
   <div class="container">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <p class="hero-eyebrow">Machine Learning Engineer at Autar · M.S. Computer Science, DigiPen</p>
-        <h1 class="hero-name">Alina Chuang</h1>
-        <p class="hero-role">
-          <span class="grad-text">ML Engineer</span><span class="dot">·</span><span class="grad-text">AI Systems</span>
-        </p>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-id">
+          <img src="images/avatar-320.webp" alt="Portrait of Alina Chuang" width="44" height="44">
+          <div class="who">
+            <b>Huiyu (Alina) Chuang</b>
+            <span>Machine Learning Engineer · Redmond, WA</span>
+          </div>
+        </div>
+        <h1 class="hero-title">I train transformers from scratch, then measure what they <em>actually</em> learned.</h1>
         <p class="hero-bio">
-          I build deep learning systems that reason about code — models for code-quality
-          assessment, autonomous LLM-agent evaluation loops, and cross-language static
-          analysis in production. Previously 4 years in multiplayer VR and game AI.
-          Currently researching large language models from scratch in my M.S.
+          I'm a Machine Learning Engineer at Autar and an M.S. researcher at DigiPen working on
+          large language models and generative transformers. I write the whole stack myself
+          (tokenizer, architecture, pre-training, fine-tuning, held-out evaluation) and ship it
+          inside real software: a C++ game, a code-analysis platform, a recommendation pipeline.
         </p>
         <div class="hero-ctas">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a href="https://github.com/alina0607" class="btn btn-outline" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/alinachuang/" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#projects" class="btn btn-primary">Selected work</a>
+          <a href="https://github.com/alina0607" class="btn btn-outline" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/alinachuang/" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn ↗</a>
         </div>
       </div>
-      <div class="hero-photo">
-        <img src="avatar.png" alt="Alina Chuang" class="hero-avatar">
-      </div>
+
+      <figure class="specimen">
+        <div class="specimen-plate">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-final.webp">
+            <img src="images/brush-gpt-painting.webp" width="256" height="256"
+                 alt="A grey tabby cat with yellow eyes being painted one brush stroke at a time by Brush GPT">
+          </picture>
+        </div>
+        <figcaption>
+          <span class="eyebrow">Model output · Brush GPT</span>
+          Not a filter over a photo. Every stroke here is a token sampled from a
+          <strong>33.1M-parameter transformer</strong> I trained, replayed in the order it was generated.
+        </figcaption>
+      </figure>
     </div>
+
+    <dl class="facts">
+      <div class="fact">
+        <dt>Now</dt>
+        <dd>Machine Learning Engineer, Autar<span>Bellevue, WA · since May 2026</span></dd>
+      </div>
+      <div class="fact">
+        <dt>Research</dt>
+        <dd>M.S. Computer Science, DigiPen<span>LLMs and generative transformers</span></dd>
+      </div>
+      <div class="fact">
+        <dt>Before ML</dt>
+        <dd>4 years of multiplayer VR engineering<span>Unity, C#, Photon Fusion</span></dd>
+      </div>
+      <div class="fact">
+        <dt>Work status</dt>
+        <dd>Authorized to work in the U.S.<span>No visa sponsorship required</span></dd>
+      </div>
+    </dl>
   </div>
 </section>
 
-<!-- ── Experience ───────────────────────────────────── -->
-<section id="experience" style="border-top: 1px solid var(--border-sub);">
+<!-- ── Selected work ───────────────────────────────── -->
+<section id="projects">
   <div class="container">
-    <p class="sec-label">Work</p>
-    <h2 class="sec-title">Experience</h2>
-
-    <div class="edu-list">
-
-      <div class="edu-item exp-item">
-        <div>
-          <div class="edu-school">Machine Learning Engineer — Autar</div>
-          <div class="edu-degree">Part-time · Bellevue, WA</div>
-          <ul class="exp-bullets">
-            <li>Designed a deep learning model for code-quality assessment over multi-release repository histories, using complexity-trajectory features and refactoring-detection labels to separate essential from accidental complexity</li>
-            <li>Built a multi-dimensional code-ownership attribution model separating context-holder, surrounding-code author, hotspot originator, and primary contributor, validated on production repositories</li>
-            <li>Scaled the static-analysis engine to 5 languages (Python, TypeScript, Go, C/C++), lowering source into a unified IR powering call-graph construction, dependency-cycle detection, and cross-language contract-drift analysis</li>
-            <li>Built a commit-mining pipeline classifying automated vs. human authorship and quantifying repeated-work cost to rank the most expensive recurring engineering patterns in a codebase</li>
-          </ul>
-        </div>
-        <div class="edu-date">Aug 2026 – Present</div>
+    <div class="sec-head">
+      <div>
+        <p class="sec-label">Selected work</p>
+        <h2 class="sec-title">Models built end to end</h2>
       </div>
-
-      <div class="edu-item exp-item">
-        <div>
-          <div class="edu-school">AI Engineer Intern — Autar</div>
-          <div class="edu-degree">Internship, Full-time · Bellevue, WA</div>
-          <ul class="exp-bullets">
-            <li>Built an autonomous LLM-agent loop that re-scans a reference corpus on every commit, adversarially labels each detection confirmed / false-positive / not-actionable, and gates automated repairs behind eval-replay regression tests</li>
-            <li>Converted verification verdicts into a supervised three-class training set, freezing model-ready feature vectors and content-addressed code snippets at label time to prevent label drift as the source tree evolves</li>
-            <li>Engineered the cross-version training-data pipeline: function identity tracking across releases, automated label generation (new / fixed / improved / regressed), and time-series feature extraction over release histories</li>
-            <li>Won the company's internal hackathon for deep learning research applied to the code-analysis platform</li>
-          </ul>
-        </div>
-        <div class="edu-date">May 2026 – Aug 2026</div>
-      </div>
-
-      <div class="edu-item exp-item">
-        <div>
-          <div class="edu-school">Student Teaching Assistant — DigiPen Institute of Technology</div>
-          <div class="edu-degree">Data Structures &amp; Calculus · Redmond, WA</div>
-          <ul class="exp-bullets">
-            <li>Led weekly problem-solving sessions and one-on-one instruction in Data Structures (trees, heaps, graphs, hash maps) and Calculus</li>
-          </ul>
-        </div>
-        <div class="edu-date">Jan 2026 – Present</div>
-      </div>
-
-      <div class="edu-item exp-item">
-        <div>
-          <div class="edu-school">Unity VR Multiplayer Engineer</div>
-          <ul class="exp-bullets">
-            <li>Developed VR multiplayer gameplay systems in Unity (C#) for 2+ VR projects, including real-time networking, player synchronization, and physics-driven hand-tracking interaction</li>
-            <li>Optimized networking and multiplayer behavior, reducing latency and stabilizing frame rate across concurrent VR sessions</li>
-          </ul>
-        </div>
-        <div class="edu-date">Mar 2020 – Feb 2024</div>
-      </div>
-
+      <p class="sec-lede">
+        Implemented in PyTorch from the attention layer up and trained from scratch. Where a pretrained
+        component appears (CLIP, SAM, Sentence-T5) it is frozen and named. Results are measured on data
+        held out of training.
+      </p>
     </div>
+
+    <!-- 01 BidGPT -->
+    <article class="case" id="bidgpt">
+      <header class="case-head">
+        <span class="case-no">01</span>
+        <div>
+          <h3 class="case-title"><a href="sell-anything.html">BidGPT</a></h3>
+          <p class="case-kicker">A 71M-parameter language model, trained from scratch, that plays a whole room of buyers.</p>
+        </div>
+        <div class="case-links">
+          <a class="link-chip" href="sell-anything.html">Case study →</a>
+          <a class="link-chip" href="https://github.com/alina0607/BidGPT" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </header>
+      <div class="case-body">
+        <div class="case-text">
+          <p>
+            BidGPT is the buyer model inside <em>Sell Anything</em>, a game with its own C++ engine. Each
+            buyer carries a persona card (allergic, two dogs at home, breeds show cats), hears every seller
+            answer, moves their offer for reasons from their own life, and explains why. The same answer
+            pushes different buyers in different directions.
+          </p>
+          <p>
+            I implemented the Llama-style decoder and its SentencePiece tokenizer, pre-trained it on
+            FineWeb-Edu, then fine-tuned it on a seven-task negotiation corpus checked line by line
+            against the game's pricing rules. Behaviour is changed only through data, and measured on
+            sales held out of training.
+          </p>
+          <dl class="spec">
+            <div><dt>Model</dt><dd>Decoder-only transformer, 71M parameters: RMSNorm, RoPE, SwiGLU, grouped-query attention, KV cache</dd></div>
+            <div><dt>Pre-train</dt><dd>1.28B tokens of FineWeb-Edu, with a SentencePiece tokenizer trained for it</dd></div>
+            <div><dt>Fine-tune</dt><dd>133,564 examples from 929 sales across seven tasks: open, ask, react, imagine, answer, decide, reply</dd></div>
+            <div><dt>Serving</dt><dd>Python model service ↔ C++ game over NDJSON; the price engine owns every number as a guardrail</dd></div>
+          </dl>
+        </div>
+        <div>
+          <figure class="figure">
+            <div class="plate"><img src="images/sell-anything-round.gif" loading="lazy" alt="One round of Sell Anything: the player draws a bicycle, confirms the classifier's guess, answers the buyers' questions and sells"></div>
+            <figcaption>A full round, played by the game's autoplay mode: draw, classify, negotiate, sell.</figcaption>
+          </figure>
+          <div class="result">
+            <p class="result-title">Controlled data experiment · held-out sales</p>
+            <div class="shift">
+              <div><div class="big">98%</div><div class="lab">of the time the allergic buyer <strong>lowered</strong> the offer</div></div>
+              <div class="arrow" aria-hidden="true">→</div>
+              <div class="to"><div class="big">99%</div><div class="lab">of the time the same buyer <strong>raised</strong> it</div></div>
+            </div>
+            <p class="result-note">The only change: training reactions to “sheds very little” went from 0 to 15. A targeted data fix, verified on sales the model never saw.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 Brush GPT -->
+    <article class="case" id="brush-gpt">
+      <header class="case-head">
+        <span class="case-no">02</span>
+        <div>
+          <h3 class="case-title"><a href="https://github.com/alina0607/brush-gpt" target="_blank" rel="noopener">Brush GPT</a></h3>
+          <p class="case-kicker">An encoder-decoder transformer that paints cat portraits one brush stroke at a time.</p>
+        </div>
+        <div class="case-links">
+          <a class="link-chip" href="https://github.com/alina0607/brush-gpt" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </header>
+      <div class="case-body">
+        <div class="case-text">
+          <p>
+            Pixel generators make pretty images, but they cannot be watched stroke by stroke or edited
+            one part at a time. Brush GPT writes a painting the way a painter works: a sketch first, then
+            the big shapes, then eyes, fur and whiskers. Each stroke is a token with a position, size,
+            angle, colour and opacity, conditioned on coat colour, pattern and each eye's colour.
+          </p>
+          <p>
+            No stroke-level dataset of cat paintings exists, so I built one: a differentiable painter that
+            fits parametric brush strokes to photos by gradient descent, in seven stages. A second,
+            decoder-only model repaints each eye in an eye-centred frame as a learned stage in a cascade.
+          </p>
+          <dl class="spec">
+            <div><dt>Models</dt><dd>Encoder-decoder with cross-attention, 33.1M parameters (whole face) · decoder-only GPT, 19.1M (eyes)</dd></div>
+            <div><dt>Sequence</dt><dd>5,500 to 8,800 tokens per painting; grammar-constrained sampling keeps every stroke well-formed</dd></div>
+            <div><dt>Control</dt><dd>15% condition dropout in training, classifier-free guidance at sampling time</dd></div>
+            <div><dt>Data</dt><dd>6,024 fitted paintings; 688 whole-face cats held out</dd></div>
+            <div><dt>Compute</dt><dd>Single NVIDIA T4 / A100 for training, Apple M-series GPU for the painter</dd></div>
+          </dl>
+        </div>
+        <div>
+          <div class="result">
+            <p class="result-title">Held-out cats · one sample each, nothing picked</p>
+            <table class="rt rt-wide">
+              <thead>
+                <tr><th>Asked attribute read right</th><th class="n">Whole-face</th><th class="n">+ eye model</th><th class="n">Painter</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Eye colour</td><td class="n">10/54</td><td class="n"><b class="up">24/54</b></td><td class="n dim">53/54</td></tr>
+                <tr><td>Pupil contrast</td><td class="n">0.05–0.07</td><td class="n"><b class="up">0.15–0.17</b></td><td class="n dim">0.24</td></tr>
+                <tr><td>Iris strokes inside the eye outline</td><td class="n">0.74–0.76</td><td class="n"><b class="up">0.83–0.85</b></td><td class="n dim">0.91</td></tr>
+                <tr><td>Coat base colour <span class="dim">(guidance 2)</span></td><td class="n"><b>22/25</b></td><td class="n dim">—</td><td class="n dim">23/25</td></tr>
+              </tbody>
+            </table>
+            <p class="result-note">
+              Judged by an independent colour reader in CIELAB. The models are not yet as good as the data
+              painter, and the write-up says so: most of the remaining gap traces to the whole-face model's
+              own sketch, which is the next thing being trained.
+            </p>
+          </div>
+        </div>
+      </div>
+      <figure class="figure case-wide">
+        <div class="plate"><img src="images/brush-gpt-stages.webp" loading="lazy" width="1600" height="240" alt="A cat photo followed by the data painter's seven stages: block-in, eyes, form, edges, markings, nose and mouth, ears and whiskers"></div>
+        <figcaption>The data painter that makes the training set: a photo, then seven stages of strokes fitted by gradient descent. Every stroke is saved and replays to the exact same canvas.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 03 Photo-to-painting + landmarks -->
+    <article class="case" id="dataset">
+      <header class="case-head">
+        <span class="case-no">03</span>
+        <div>
+          <h3 class="case-title"><a href="https://github.com/alina0607/photo-to-painting-dataset" target="_blank" rel="noopener">Photo-to-Painting Dataset</a></h3>
+          <p class="case-kicker">The data pipeline behind Brush GPT, with a self-supervised landmark model at its front.</p>
+        </div>
+        <div class="case-links">
+          <a class="link-chip" href="https://github.com/alina0607/photo-to-painting-dataset" target="_blank" rel="noopener">Dataset ↗</a>
+          <a class="link-chip" href="https://github.com/alina0607/cat-face-landmarks" target="_blank" rel="noopener">Landmarks ↗</a>
+        </div>
+      </header>
+      <div class="case-body">
+        <div class="case-text">
+          <p>
+            A generative model is only as good as what it is shown. This pipeline turns 15,512 cat photos
+            from two public datasets into aligned, filtered training inputs: one dataset has hand-placed
+            landmarks but small, loosely framed faces; the other has sharp faces and no labels at all.
+          </p>
+          <p>
+            To bridge them I trained a Vision Transformer as a masked autoencoder on unlabeled faces
+            from both, then fine-tuned it for nine landmarks with a ViTPose-style heat-map head. Photos
+            are then filtered per modeled part, and near-duplicates are grouped so copies can never sit on
+            both sides of a train/test split.
+          </p>
+          <dl class="spec">
+            <div><dt>Landmarks</dt><dd>ViT with MAE pre-training on 13,061 unlabeled faces, integral-regression heat maps for nine points</dd></div>
+            <div><dt>Quality</dt><dd>Geometry rules per part, plus an eye-quality classifier on frozen CLIP features and measured eye statistics: 0.890 ROC AUC on 435 hand-labeled cats, five-fold</dd></div>
+            <div><dt>Leakage</dt><dd>Perceptual hash, thumbnail correlation and SSIM confirm near-copies; each group stays in one split</dd></div>
+            <div><dt>Variants</dt><dd>Independent left/right eye recolouring and a fur-direction field; cross-cat coat transfer is a working prototype</dd></div>
+          </dl>
+        </div>
+        <div>
+          <figure class="figure">
+            <div class="plate"><img src="images/p2p-landmarks.webp" loading="lazy" width="1200" height="650" alt="A grid of 32 cat photos, each with nine predicted landmarks on the eyes, mouth and ears"></div>
+            <figcaption>Nine predicted landmarks on photos that came with no labels.</figcaption>
+          </figure>
+          <div class="result">
+            <p class="result-title">Ablation · 1,000 held-out faces, evaluated once</p>
+            <table class="rt">
+              <thead>
+                <tr><th>Encoder initialisation</th><th class="n">NME</th><th class="n">Failure rate</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Random, same model and schedule</td><td class="n">0.0780</td><td class="n">21.4%</td></tr>
+                <tr><td>MAE pre-training</td><td class="n"><b class="up">0.0670</b></td><td class="n"><b class="up">12.2%</b></td></tr>
+              </tbody>
+            </table>
+            <p class="result-note">Only the starting weights differ between the two runs. Failure means a normalized mean error above 0.1.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 TIGER vs SASRec -->
+    <article class="case" id="recsys">
+      <header class="case-head">
+        <span class="case-no">04</span>
+        <div>
+          <h3 class="case-title"><a href="https://github.com/alina0607/tiger-vs-sasrec" target="_blank" rel="noopener">TIGER vs. SASRec</a></h3>
+          <p class="case-kicker">Two sequential recommenders on the same data, inside a pipeline built to be reproduced.</p>
+        </div>
+        <div class="case-links">
+          <a class="link-chip" href="https://github.com/alina0607/tiger-vs-sasrec" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="link-chip" href="https://alina0607.github.io/tiger-vs-sasrec/classes.html" target="_blank" rel="noopener">Class diagram ↗</a>
+        </div>
+      </header>
+      <div class="case-body">
+        <div class="case-text">
+          <p>
+            A reproduction study on Amazon Beauty, chosen because the TIGER paper reports both models
+            there under the same full-ranking evaluation, so my numbers can sit next to published ones.
+            SASRec scores every item; TIGER writes the next item's Semantic ID one code at a time.
+          </p>
+          <p>
+            The pipeline is as much the point as the models. A metaclass registry, abstract base classes
+            and the template-method pattern keep evaluation out of any model's reach. Typed decorators,
+            a <code>ContextVar</code> run log and a restorable seeding context make each run repeatable.
+          </p>
+          <dl class="spec">
+            <div><dt>Data</dt><dd>22,363 users, 12,101 items, leave-one-out split, ranking against all items; downloads verified by SHA-256</dd></div>
+            <div><dt>Caching</dt><dd>Sentence-T5 embeddings for 12,101 item texts behind a SHA-256 disk cache: 69 s once, then 0.01 s</dd></div>
+            <div><dt>CI</dt><dd>pre-commit and GitHub Actions: Ruff, mypy, pytest, locked dependencies, and a class diagram that must match the code before a commit lands</dd></div>
+            <div><dt>Status</dt><dd>SASRec and the popularity baseline are done; Semantic IDs and TIGER are in progress</dd></div>
+          </dl>
+        </div>
+        <div>
+          <div class="result">
+            <p class="result-title">Recall@10 · Amazon Beauty, full ranking</p>
+            <div class="bars" role="img" aria-label="Recall at 10: popularity baseline in this repo 0.0115, SASRec in this repo 0.0539, SASRec in the TIGER paper 0.0605, TIGER in the paper 0.0648, TIGER in this repo in progress">
+              <div class="bar-row mine"><div class="name">Popularity<small>this repo</small></div><div class="bar-track"><div class="bar-fill" style="width:17.7%"></div></div><div class="v">0.0115</div></div>
+              <div class="bar-row mine"><div class="name">SASRec<small>this repo</small></div><div class="bar-track"><div class="bar-fill" style="width:83.2%"></div></div><div class="v">0.0539</div></div>
+              <div class="bar-row"><div class="name">SASRec<small>TIGER paper, Table 1</small></div><div class="bar-track"><div class="bar-fill" style="width:93.4%"></div></div><div class="v">0.0605</div></div>
+              <div class="bar-row"><div class="name">TIGER<small>TIGER paper, Table 1</small></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="v">0.0648</div></div>
+              <div class="bar-row mine pending"><div class="name">TIGER<small>this repo</small></div><div class="bar-track"></div><div class="v">soon</div></div>
+            </div>
+            <p class="result-note">My SASRec reaches 0.0281 NDCG@10 against the paper's 0.0318. Every number in the repository is taken from a logged run.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 Sketch recognition -->
+    <article class="case" id="sketch">
+      <header class="case-head">
+        <span class="case-no">05</span>
+        <div>
+          <h3 class="case-title"><a href="sketch-recognition.html">Sketch Recognition from Scratch</a></h3>
+          <p class="case-kicker">A CNN over all 345 Quick, Draw! categories, shipped as the vision half of the game.</p>
+        </div>
+        <div class="case-links">
+          <a class="link-chip" href="sketch-recognition.html">Case study →</a>
+          <a class="link-chip" href="https://github.com/alina0607/sketch-recognition-from-scratch" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </header>
+      <div class="case-body">
+        <div class="case-text">
+          <p>
+            A model is only as good as the match between what it trained on and what it sees in use.
+            Player strokes are rasterized exactly the way Quick, Draw! made its bitmaps, down to the
+            Ramer–Douglas–Peucker simplification, and reproduce the official images with a pixel
+            correlation of 0.996.
+          </p>
+          <p>
+            The game shows the top three guesses and lets the player pick, so top-3 is the number that
+            matters in play.
+          </p>
+          <dl class="spec">
+            <div><dt>Model</dt><dd>VGG-style CNN with BatchNorm and dropout, about 1.9M parameters</dd></div>
+            <div><dt>Data</dt><dd>4.8M training drawings across 345 classes, GPU-side augmentation</dd></div>
+            <div><dt>Training</dt><dd>SGD with momentum and a one-cycle schedule on an Apple M-series GPU, resumable from checkpoints</dd></div>
+          </dl>
+        </div>
+        <div>
+          <figure class="figure">
+            <div class="plate"><img src="images/sketch-grid.png" loading="lazy" alt="Thirty-two Quick, Draw! sketches from thirty-two categories"></div>
+          </figure>
+          <div class="result">
+            <p class="result-title">172,500 drawings never seen in training</p>
+            <table class="rt">
+              <tbody>
+                <tr><td>Top-1 accuracy</td><td class="n"><b>72.4%</b></td></tr>
+                <tr><td>Top-3 accuracy</td><td class="n"><b>87.6%</b></td></tr>
+                <tr><td class="dim">Random guess, 345 classes</td><td class="n dim">0.3%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
-<!-- ── Projects ─────────────────────────────────────── -->
-<section id="projects" style="border-top: 1px solid var(--border-sub);">
+<!-- ── Systems work ────────────────────────────────── -->
+<section id="systems">
   <div class="container">
-    <p class="sec-label">Portfolio</p>
-    <h2 class="sec-title">Projects</h2>
+    <div class="sec-head">
+      <div>
+        <p class="sec-label">Systems &amp; simulation</p>
+        <h2 class="sec-title">The engineering underneath</h2>
+      </div>
+      <p class="sec-lede">
+        Before ML I shipped real-time systems in C++ and C#. That is where the habits come from:
+        measure first, know the complexity, and keep ownership of state explicit.
+      </p>
+    </div>
 
-    <div class="projects-grid">
-
-      <!-- 1. Sell Anything (flagship) -->
-      <article class="project-card flagship">
-        <a class="card-thumb" href="sell-anything.html">
-          <img src="images/sell-anything-round.gif" alt="A round of Sell Anything: draw a bicycle, confirm it, answer the buyers, sell" loading="lazy">
+    <div class="grid-2">
+      <article class="tile">
+        <a class="tile-media" href="https://www.youtube.com/watch?v=XKZPfm5rRmM" target="_blank" rel="noopener">
+          <img src="images/ue5-traffic.webp" loading="lazy" alt="City traffic simulation in Unreal Engine 5">
+          <span class="play">▶ Demo video</span>
         </a>
-        <div class="card-top">
-          <div class="card-tags">
-            <span class="tag tag-ml">LLM from Scratch</span>
-            <span class="tag tag-ml">CNN</span>
-            <span class="tag tag-sys">Game Engine</span>
-            <span class="tag tag-sys">C++</span>
+        <div class="tile-body">
+          <h3><a href="ue5-traffic.html">Spline-Based Traffic Simulation</a></h3>
+          <p>
+            A road network of splines and junctions with A* route planning, lane changes, overtaking and
+            look-ahead pursuit steering. A 3D grid hash cut startup junction checks from about 400 million
+            to 1 million, and a binary min-heap replaced the linear scan of A*'s open set.
+          </p>
+          <div class="tile-stats">
+            <div><b>100+</b>simulated vehicles</div>
+            <div><b>400×</b>fewer distance checks</div>
           </div>
-          <div class="card-links">
-            <a href="https://github.com/alina0607/sell-anything" class="icon-link" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
-        <h3><a href="sell-anything.html">Sell Anything</a></h3>
-        <p>
-          A game built end-to-end from scratch: draw anything, and a room of AI buyers negotiates for it.
-          A custom C++ engine with swappable OpenGL / DGL / headless backends, a 345-class sketch CNN,
-          and a 12.9M-parameter GPT trained from scratch (tokenizer, pre-training, fine-tuning) that
-          speaks and judges for every buyer, with a price engine as its guardrail.
-        </p>
-        <div class="card-stats">
-          <div>
-            <span class="stat-value">12.9M</span>
-            <span class="stat-label">GPT Parameters</span>
-          </div>
-          <div>
-            <span class="stat-value">345</span>
-            <span class="stat-label">Sketch Classes</span>
-          </div>
-          <div>
-            <span class="stat-value">3</span>
-            <span class="stat-label">Render Backends</span>
+          <div class="tile-links">
+            <a href="ue5-traffic.html">Case study →</a>
+            <a href="https://github.com/alina0607/UE5-Cpp-DrivingAI" target="_blank" rel="noopener">GitHub ↗</a>
+            <span class="mono" style="color:var(--faint)">C++ · Unreal Engine 5</span>
           </div>
         </div>
-        <span class="card-stack">C++20 · OpenGL · Python · PyTorch</span>
       </article>
 
-      <!-- 2. Sketch Recognition -->
-      <article class="project-card">
-        <a class="card-thumb" href="sketch-recognition.html">
-          <img src="images/sketch-grid.png" alt="32 Quick, Draw! sketches from 32 categories" loading="lazy">
+      <article class="tile">
+        <a class="tile-media" href="https://youtu.be/fDr9hcmdUOU" target="_blank" rel="noopener">
+          <img src="https://img.youtube.com/vi/fDr9hcmdUOU/hqdefault.jpg" loading="lazy" alt="Two players climbing and switching weapons in a multiplayer VR demo">
+          <span class="play">▶ Demo video</span>
         </a>
-        <div class="card-top">
-          <div class="card-tags">
-            <span class="tag tag-ml">Deep Learning</span>
-            <span class="tag tag-ml">CNN</span>
-            <span class="tag tag-ml">MLP</span>
-            <span class="tag tag-ml">Large-Scale Data</span>
-            <span class="tag tag-ml">PyTorch</span>
+        <div class="tile-body">
+          <h3><a href="https://alina0607.github.io/Multiplay-xr-architecture/xr_architecture_alina_chuang.html" target="_blank" rel="noopener">Multiplayer XR Architecture</a></h3>
+          <p>
+            An interactive diagram of 47 classes across five layers of a multiplayer XR system in Unity and
+            Photon Fusion. Local full-body control is separated from networked avatar sync, transform ownership is
+            explicit, and one hand/object contract covers grab, equip and ride.
+          </p>
+          <div class="tile-stats">
+            <div><b>47</b>classes, 5 layers</div>
+            <div><b>12</b>concurrent players on Quest 2</div>
           </div>
-          <div class="card-links">
-            <a href="https://github.com/alina0607/sketch-recognition-from-scratch" class="icon-link" target="_blank" rel="noopener">GitHub ↗</a>
+          <div class="tile-links">
+            <a href="https://alina0607.github.io/Multiplay-xr-architecture/xr_architecture_alina_chuang.html" target="_blank" rel="noopener">Interactive diagram ↗</a>
+            <a href="https://youtu.be/ukJ6N1kIk1Q" target="_blank" rel="noopener">Driving demo ↗</a>
+            <a href="https://github.com/alina0607/Multiplay-xr-architecture" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </div>
-        <h3><a href="sketch-recognition.html">Sketch Recognition from Scratch</a></h3>
-        <p>
-          A VGG-style CNN trained from scratch on 4.8M Google Quick, Draw! drawings across all 345
-          categories: 72.4% top-1 and 87.6% top-3 on 172,500 drawings it never trained on. In progress: a
-          controlled MLP-vs-CNN study with matched parameter counts, pixel-shuffle and shift tests.
-        </p>
-        <div class="upgrade">
-          <div class="upgrade-head">Upgrade of <a href="ai-detector.html">AI Image Detector</a></div>
-          <div class="upgrade-row"><span class="u-label">Training images</span><span class="u-old">100K</span><span class="u-arrow">→</span><span class="u-new">4.8M</span><span class="u-chip">48×</span></div>
-          <div class="upgrade-row"><span class="u-label">Categories</span><span class="u-old">2</span><span class="u-arrow">→</span><span class="u-new">345</span><span class="u-chip">172×</span></div>
-          <div class="upgrade-row"><span class="u-label">Random-guess score</span><span class="u-old">50%</span><span class="u-arrow">→</span><span class="u-new">0.3%</span><span class="u-chip">harder</span></div>
-          <div class="upgrade-row"><span class="u-label">In a real product</span><span class="u-old">no</span><span class="u-arrow">→</span><span class="u-new">yes</span><span class="u-chip">shipped</span></div>
-        </div>
-        <span class="card-stack">Python · PyTorch · NumPy</span>
       </article>
 
-      <!-- 3. AI Image Detector -->
-      <article class="project-card">
-        <a class="card-thumb" href="ai-detector.html">
-          <img src="images/ai-detector-results.png" alt="Test accuracy of four MLP and three CNN variants" loading="lazy">
-        </a>
-        <div class="card-top">
-          <div class="card-tags">
-            <span class="tag tag-ml">Deep Learning</span>
-            <span class="tag tag-ml">Computer Vision</span>
-            <span class="tag tag-ml">MLP</span>
-            <span class="tag tag-ml">CNN</span>
-            <span class="tag tag-ml">PyTorch</span>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/alina0607/ai-image-detector-from-scratch" class="icon-link" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
-        <h3><a href="ai-detector.html">AI Image Detector — From Scratch</a></h3>
-        <p>
-          Binary classifier distinguishing real from AI-generated images.
-          Built a full MLP from scratch in NumPy (forward pass, backprop, gradient descent),
-          then implemented CNN in PyTorch — reaching 96.47% test accuracy on the CIFAKE dataset.
-        </p>
-        <div class="card-stats">
-          <div>
-            <span class="stat-value">96.47%</span>
-            <span class="stat-label">Test Accuracy</span>
-          </div>
-          <div>
-            <span class="stat-value">100K</span>
-            <span class="stat-label">Train Images</span>
-          </div>
-          <div>
-            <span class="stat-value">2</span>
-            <span class="stat-label">Architectures</span>
+      <article class="tile">
+        <div class="tile-body">
+          <p class="eyebrow">Developer tool</p>
+          <h3><a href="https://github.com/alina0607/cartograph" target="_blank" rel="noopener">Cartograph</a></h3>
+          <p>
+            Reads a project's source and draws its classes on a canvas you arrange by hand, resolving six
+            UML relationships from how a type is actually used: owned, held or only referenced. A Python
+            extractor emits a deterministic JSON seed; a TypeScript and SVG app renders it. It draws the
+            class diagram that CI keeps in sync for TIGER vs. SASRec.
+          </p>
+          <div class="tile-links">
+            <a href="https://github.com/alina0607/cartograph" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://alina0607.github.io/tiger-vs-sasrec/classes.html" target="_blank" rel="noopener">See it running ↗</a>
+            <span class="mono" style="color:var(--faint)">Python · TypeScript</span>
           </div>
         </div>
-        <span class="card-stack">Python · NumPy · PyTorch</span>
       </article>
 
-      <!-- 4. UE5 Traffic Navigation -->
-      <article class="project-card">
-        <a class="card-thumb" href="https://www.youtube.com/watch?v=XKZPfm5rRmM" target="_blank" rel="noopener">
-          <img src="https://img.youtube.com/vi/XKZPfm5rRmM/maxresdefault.jpg" alt="UE5 AI Traffic Navigation demo">
-          <div class="card-thumb-play">
-            <svg viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="12" fill="rgba(0,0,0,0.5)"/><polygon points="10,8 17,12 10,16" fill="white"/></svg>
+      <article class="tile">
+        <div class="tile-body">
+          <p class="eyebrow">Where it started</p>
+          <h3><a href="ai-detector.html">AI Image Detector</a></h3>
+          <p>
+            A real-versus-generated image classifier on CIFAKE. First a multilayer perceptron in plain NumPy
+            with hand-written forward pass, backpropagation and gradient descent; then three CNN versions in
+            PyTorch, each one closing the train/test gap left by the last.
+          </p>
+          <div class="tile-stats">
+            <div><b>96.47%</b>test accuracy</div>
+            <div><b>100K</b>training images</div>
           </div>
-        </a>
-        <div class="card-top">
-          <div class="card-tags">
-            <span class="tag tag-sys">AI Systems</span>
-            <span class="tag tag-sys">Algorithms</span>
-            <span class="tag tag-sys">C++</span>
-            <span class="tag tag-sys">Unreal Engine 5</span>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/alina0607/UE5-Cpp-DrivingAI" class="icon-link" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="https://www.youtube.com/watch?v=XKZPfm5rRmM&t=1s" class="icon-link" target="_blank" rel="noopener">Demo ↗</a>
-          </div>
-        </div>
-        <h3><a href="ue5-traffic.html">Spline-Based AI Traffic Navigation</a></h3>
-        <p>
-          100-vehicle city traffic simulation in Unreal Engine 5.
-          Replaced brute-force junction detection with a Grid Hash spatial index (400× speedup)
-          and upgraded A* to a binary min-heap, enabling real-time re-routing at scale.
-        </p>
-        <div class="card-stats">
-          <div>
-            <span class="stat-value">100+</span>
-            <span class="stat-label">AI Vehicles</span>
-          </div>
-          <div>
-            <span class="stat-value">400×</span>
-            <span class="stat-label">Speedup</span>
-          </div>
-          <div>
-            <span class="stat-value">O(N)</span>
-            <span class="stat-label">Detection</span>
+          <div class="tile-links">
+            <a href="ai-detector.html">Case study →</a>
+            <a href="https://github.com/alina0607/ai-image-detector-from-scratch" target="_blank" rel="noopener">GitHub ↗</a>
+            <span class="mono" style="color:var(--faint)">NumPy · PyTorch</span>
           </div>
         </div>
-        <span class="card-stack">C++ · Unreal Engine 5</span>
       </article>
-
-      <!-- 5. XR Architecture -->
-      <article class="project-card">
-        <a class="card-thumb" href="https://www.youtube.com/watch?v=fDr9hcmdUOU" target="_blank" rel="noopener">
-          <img src="https://img.youtube.com/vi/fDr9hcmdUOU/hqdefault.jpg" alt="Multiplayer XR demo">
-          <div class="card-thumb-play">
-            <svg viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="12" fill="rgba(0,0,0,0.5)"/><polygon points="10,8 17,12 10,16" fill="white"/></svg>
-          </div>
-        </a>
-        <div class="card-top">
-          <div class="card-tags">
-            <span class="tag tag-game">Systems Design</span>
-            <span class="tag tag-game">Networking</span>
-            <span class="tag tag-game">Unity</span>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/alina0607/Multiplay-xr-architecture" class="icon-link" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="https://alina0607.github.io/Multiplay-xr-architecture/xr_architecture_alina_chuang.html" class="icon-link" target="_blank" rel="noopener">Diagram ↗</a>
-          </div>
-        </div>
-        <h3><a href="xr-architecture.html">Multiplayer XR Architecture</a></h3>
-        <p>
-          Architectural documentation of a multiplayer XR system built with Unity and Photon Fusion.
-          47 classes across 5 system layers with an interactive class diagram covering
-          networking, full-body avatar sync, and hand-interaction contracts.
-        </p>
-        <div class="card-stats">
-          <div>
-            <span class="stat-value">47</span>
-            <span class="stat-label">Classes</span>
-          </div>
-          <div>
-            <span class="stat-value">5</span>
-            <span class="stat-label">Layers</span>
-          </div>
-          <div>
-            <span class="stat-value">4 yrs</span>
-            <span class="stat-label">Industry</span>
-          </div>
-        </div>
-        <span class="card-stack">Unity · C# · Photon Fusion</span>
-      </article>
-
     </div>
   </div>
 </section>
 
-<!-- ── Recommendations ──────────────────────────────── -->
-<section id="recommendations" style="border-top: 1px solid var(--border-sub);">
+<!-- ── Experience ──────────────────────────────────── -->
+<section id="experience">
+  <div class="container">
+    <p class="sec-label">Experience</p>
+    <h2 class="sec-title">Where I've worked</h2>
+
+    <article class="xp">
+      <div class="xp-when">May 2026 – Present<span>Bellevue, WA</span></div>
+      <div>
+        <h3>Autar</h3>
+        <p class="xp-role">AI Engineer Intern → Machine Learning Engineer · <a href="https://autar.ai" target="_blank" rel="noopener">autar.ai ↗</a></p>
+
+        <h4>CUPID · Code Understanding &amp; Prescriptive Improvement Diagnostics</h4>
+        <ul>
+          <li>Created CUPID, a static-analysis tool that won Autar's internal hackathon. It surfaces code-quality issues, dependency risks and contract mismatches between services.</li>
+          <li>Built a multi-language pipeline that lowers Python, C, C++ and TypeScript into one shared intermediate representation, so rules, dependency graphs and reports all reuse the same facts.</li>
+          <li>Implemented a cross-language ContractGraph linking producers and consumers across TypeScript, Python and Go (Temporal workflow and task-queue names, HTTP endpoints, JSON fields, YAML-defined outputs) to flag contract drift.</li>
+          <li>Refined import-cycle analysis to tell hard, deferred, conditional, re-export and package-barrel cycles apart, so a soft edge cannot mask a risky dependency.</li>
+          <li>Built ownership and history reports that separate file context from finding-level authorship. On a 470-file scan they grouped 16 Git identities into 13 people and surfaced 17 concentrated-ownership files with unresolved high-priority findings.</li>
+        </ul>
+
+        <h4>Recurring change-pattern mining · patterns CLI</h4>
+        <ul>
+          <li>Built a deterministic mining pipeline over Git history that groups normalized commit-message templates with files that change together, measures cadence and change-shape consistency, and separates recurring human maintenance from machine-driven updates.</li>
+          <li>Extended the CLI to return reports as terminal text, Markdown or JSON, with a configurable history window and the option to wait for a scan or check on it later.</li>
+          <li>Added evidence to every report: representative commits, cadence, estimated workload, automation coverage and agreement between rule-based and LLM labels.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="xp">
+      <div class="xp-when">Jan 2026 – Aug 2026<span>Redmond, WA</span></div>
+      <div>
+        <h3>DigiPen Institute of Technology</h3>
+        <p class="xp-role">Student Teaching Assistant · Data Structures and Calculus</p>
+        <ul>
+          <li>Led weekly problem-solving sessions and one-on-one tutoring.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="xp">
+      <div class="xp-when">Mar 2020 – Feb 2024<span>Taipei, Taiwan</span></div>
+      <div>
+        <h3>Asax Games</h3>
+        <p class="xp-role">Unity VR Multiplayer Engineer</p>
+        <ul>
+          <li>Separated local full-body control from networked avatar synchronization, defined explicit transform ownership, and limited RPC payloads to what a remote avatar needs. Verified 12 concurrent players in a Meta Quest 2 build.</li>
+          <li>Designed the reusable abstractions the project stands on: <code class="mono">LocalInputBase</code> unifies XR and PC input, and a Hotspot / <code class="mono">IInteractable</code> contract connects hand tools to anything the hands can touch.</li>
+          <li>Built two-player VR demos for driving, stand-up paddleboarding and boating, plus climbing, equipping and switching weapons.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ── Recommendations ─────────────────────────────── -->
+<section id="recommendations">
   <div class="container">
     <p class="sec-label">In their words</p>
     <h2 class="sec-title">Recommendations</h2>
@@ -337,33 +547,42 @@
     <div class="rec-grid">
       <figure class="rec-card">
         <blockquote>
-          <p class="rec-pull">Alina is a very capable ML engineer. She&#x27;s able to own features end-to-end, and consistently delivers on time.</p>
-          <p>Alina is a very capable ML engineer. She&#x27;s able to own features end-to-end, and consistently delivers on time. She has a focus on high-quality code and overall features, and independently comes up with innovative ideas for applying ML to solve a wide range of engineering problems. Her ability to effectively use agentic coding tools was well-demonstrated. Alina is also very easy to work and has been a great addition to our fast moving team.</p>
+          <p class="rec-pull">“A very capable ML engineer. She's able to own features end-to-end, and consistently delivers on time.”</p>
+          <details>
+            <summary>Full recommendation</summary>
+            <p>Alina is a very capable ML engineer. She's able to own features end-to-end, and consistently delivers on time. She has a focus on high-quality code and overall features, and independently comes up with innovative ideas for applying ML to solve a wide range of engineering problems. Her ability to effectively use agentic coding tools was well-demonstrated. Alina is also very easy to work and has been a great addition to our fast moving team.</p>
+          </details>
         </blockquote>
         <figcaption class="rec-by">
           <span class="rec-avatar" aria-hidden="true">CJ</span>
-          <span><strong>Cherno Jagne</strong><span>Engineering Lead, Autar · Ex-Microsoft</span><span class="rec-rel">Managed Alina directly at Autar</span></span>
+          <span><strong>Cherno Jagne</strong><span>Engineering Lead, Autar · Ex-Microsoft</span><span class="rec-rel">Managed Alina directly</span></span>
         </figcaption>
       </figure>
 
       <figure class="rec-card">
         <blockquote>
-          <p class="rec-pull">…she consistently impressed me with her intelligence, initiative, and ability to turn complex ideas into working software.</p>
-          <p>I had the pleasure of working with Alina at Autar, where she consistently impressed me with her intelligence, initiative, and ability to turn complex ideas into working software. She approaches unfamiliar problems with curiosity, learns quickly, and follows through with care and attention to detail.</p>
-          <p>Alina is also a thoughtful and dependable teammate. She welcomes feedback, and brings a positive, collaborative attitude to every project. Her combination of technical ability, creativity, and genuine drive to improve makes her an asset to any engineering team. I strongly recommend Alina and look forward to seeing what she builds next.</p>
+          <p class="rec-pull">“She consistently impressed me with her intelligence, initiative, and ability to turn complex ideas into working software.”</p>
+          <details>
+            <summary>Full recommendation</summary>
+            <p>I had the pleasure of working with Alina at Autar, where she consistently impressed me with her intelligence, initiative, and ability to turn complex ideas into working software. She approaches unfamiliar problems with curiosity, learns quickly, and follows through with care and attention to detail.</p>
+            <p>Alina is also a thoughtful and dependable teammate. She welcomes feedback, and brings a positive, collaborative attitude to every project. Her combination of technical ability, creativity, and genuine drive to improve makes her an asset to any engineering team. I strongly recommend Alina and look forward to seeing what she builds next.</p>
+          </details>
         </blockquote>
         <figcaption class="rec-by">
           <span class="rec-avatar" aria-hidden="true">ML</span>
-          <span><strong>Michael Langowski</strong><span>Head of Product, Autar · Ex-Microsoft (25 yrs)</span><span class="rec-rel">Managed Alina directly at Autar</span></span>
+          <span><strong>Michael Langowski</strong><span>Head of Product, Autar · Ex-Microsoft (25 yrs)</span><span class="rec-rel">Managed Alina directly</span></span>
         </figcaption>
       </figure>
 
       <figure class="rec-card">
         <blockquote>
-          <p class="rec-pull">She consistently brought thoughtful technical insights to our discussions and offered constructive feedback that helped our team approach problems from different angles.</p>
-          <p>I had the pleasure of working with Alina this summer during our internship at a stealth startup. She is a creative and curious person who is always eager to learn and take on new challenges. One of the things that stood out to me was her openness to feedback and her willingness to consider different perspectives.</p>
-          <p>She consistently brought thoughtful technical insights to our discussions and offered constructive feedback that helped our team approach problems from different angles. She is also reliable and works well with others, often collaborating with the team to refine her ideas and develop stronger solutions.</p>
-          <p>I would highly recommend Alina to any team looking for someone who is technically capable, collaborative, and eager to grow.</p>
+          <p class="rec-pull">“She consistently brought thoughtful technical insights to our discussions and offered constructive feedback.”</p>
+          <details>
+            <summary>Full recommendation</summary>
+            <p>I had the pleasure of working with Alina this summer during our internship at a stealth startup. She is a creative and curious person who is always eager to learn and take on new challenges. One of the things that stood out to me was her openness to feedback and her willingness to consider different perspectives.</p>
+            <p>She consistently brought thoughtful technical insights to our discussions and offered constructive feedback that helped our team approach problems from different angles. She is also reliable and works well with others, often collaborating with the team to refine her ideas and develop stronger solutions.</p>
+            <p>I would highly recommend Alina to any team looking for someone who is technically capable, collaborative, and eager to grow.</p>
+          </details>
         </blockquote>
         <figcaption class="rec-by">
           <span class="rec-avatar" aria-hidden="true">JO</span>
@@ -372,247 +591,110 @@
       </figure>
     </div>
     <p class="rec-source">From LinkedIn ·
-      <a href="https://www.linkedin.com/in/alinachuang/details/recommendations/" target="_blank" rel="noopener">Read them on LinkedIn ↗</a></p>
+      <a href="https://www.linkedin.com/in/alinachuang/details/recommendations/" target="_blank" rel="noopener">read them there ↗</a></p>
   </div>
 </section>
 
-<!-- ── About ─────────────────────────────────────────── -->
-<section id="about" style="border-top: 1px solid var(--border-sub);">
+<!-- ── About + skills ──────────────────────────────── -->
+<section id="about">
   <div class="container">
-    <p class="sec-label">Background</p>
-    <h2 class="sec-title">About</h2>
+    <p class="sec-label">About</p>
+    <h2 class="sec-title">Background</h2>
 
     <div class="about-grid">
       <div class="about-text">
         <p>
-          I'm a Machine Learning Engineer at Autar, where I build deep learning and
-          static-analysis systems that reason about code. My work spans a code-quality
-          model trained on how software evolves across releases, an autonomous LLM-agent
-          loop that adversarially verifies its own outputs and generates supervised
-          training labels, and a cross-language analysis engine covering five languages.
+          I came to machine learning from systems engineering, and I still work like a systems engineer:
+          I want to see every layer, and I don't trust a result I haven't measured on held-out data.
         </p>
         <p>
-          I came to ML from systems engineering. I spent 4 years building multiplayer VR
-          gameplay professionally — real-time networking, physics-driven interaction, and
-          synchronization in Unity — which gave me a strong foundation in algorithms and
-          systems thinking that I now apply to model and data-pipeline design.
+          For four years I built multiplayer VR professionally, with real-time networking, physics-driven
+          interaction and full-body avatar synchronization. That is where I learned to reason about state,
+          ownership and performance budgets, which now shapes how I design models and data pipelines.
         </p>
         <p>
-          I'm pursuing an M.S. in Computer Science at DigiPen Institute of Technology, where
-          my research focus is building large language models from scratch — tokenization,
-          attention, transformer architecture, pretraining, and RLHF. I also serve as a
-          Teaching Assistant for Data Structures and Calculus.
+          At Autar I build static-analysis and repository-mining systems that reason about code across
+          languages. In my M.S. at DigiPen I research large language models and generative transformers
+          by building them: tokenizers, attention variants, pre-training, supervised fine-tuning and the
+          evaluation harnesses around them.
         </p>
         <p>
-          I'm open to ML / AI Engineer roles in model development, applied deep learning,
-          and AI systems work.
-          Authorized to work in the U.S. — no sponsorship required.
+          I'm open to ML and AI engineering roles in model development, applied deep learning and
+          evaluation.
         </p>
       </div>
 
+      <dl class="kv" id="skills">
+        <div><dt>Language models</dt><dd>Decoder-only and encoder-decoder transformers, pre-training from scratch, supervised fine-tuning, SentencePiece, KV cache, grouped-query attention, RoPE, SwiGLU</dd></div>
+        <div><dt>Vision &amp; generative</dt><dd>CNNs, Vision Transformers, masked-autoencoder pre-training, differentiable rendering, autoregressive image generation, classifier-free guidance</dd></div>
+        <div><dt>Evaluation</dt><dd>Held-out evaluation, multi-seed ablations, controlled A/B tests, regression testing, train/test leakage prevention, statistical analysis</dd></div>
+        <div><dt>ML engineering</dt><dd>Python, PyTorch, CUDA training on A100 and T4, NumPy, SQL, CI/CD, Docker, Git</dd></div>
+        <div><dt>Systems &amp; XR</dt><dd>C++, Unreal Engine 5, Unity (C#), Photon Fusion, dedicated-server multiplayer, hand-tracked VR</dd></div>
+      </dl>
+    </div>
+
+    <div class="edu-grid" id="education">
       <div>
-        <div class="sidebar-card">
-          <h4>Currently</h4>
-          <div class="sidebar-row">
-            <strong>ML Engineer</strong>
-            <span>Autar · Aug 2026–Present</span>
-          </div>
-          <div class="sidebar-row" style="margin-top: 10px;">
-            <strong>M.S. Computer Science</strong>
-            <span>DigiPen Institute of Technology</span>
-            <span style="color: var(--text-muted); font-size: .78rem;">Research: Large Language Models</span>
-          </div>
+        <h3>Education</h3>
+        <div class="row">
+          <b>M.S., Computer Science</b><span class="when">Sep 2026 – Apr 2027</span>
+          <p>DigiPen Institute of Technology · Research focus: large language models and generative transformers</p>
         </div>
-        <div class="sidebar-card">
-          <h4>Experience</h4>
-          <div class="sidebar-row">
-            <strong>ML Engineer</strong>
-            <span>Autar · Aug 2026–Present</span>
-          </div>
-          <div class="sidebar-row" style="margin-top: 10px;">
-            <strong>AI Engineer Intern</strong>
-            <span>Autar · May–Aug 2026</span>
-          </div>
-          <div class="sidebar-row" style="margin-top: 10px;">
-            <strong>TA — Data Structures &amp; Calculus</strong>
-            <span>DigiPen · Jan 2026–Present</span>
-          </div>
-          <div class="sidebar-row" style="margin-top: 10px;">
-            <strong>VR Multiplayer Engineer</strong>
-            <span>2020–2024 · 4 years</span>
-          </div>
+        <div class="row">
+          <b>B.S., Computer Science in Real-Time Interactive Simulation</b><span class="when">Sep 2025 – Aug 2026</span>
+          <p>DigiPen Institute of Technology · GPA 3.947 / 4.0</p>
         </div>
-        <div class="sidebar-card">
-          <h4>Contact</h4>
-          <div class="sidebar-row">
-            <a href="mailto:huiyu06078@gmail.com" style="color: var(--accent); font-size: .85rem;">huiyu06078@gmail.com</a>
-            <span>Greater Seattle Area, WA</span>
-          </div>
+        <div class="row">
+          <b>Bachelor's degree, Computer Science</b><span class="when">Sep 2016 – Jun 2020</span>
+          <p>Tamkang University, Taiwan</p>
+        </div>
+      </div>
+      <div>
+        <h3>Awards</h3>
+        <div class="row">
+          <b>First prize, Autar internal hackathon</b><span class="when">2026</span>
+          <p>For CUPID, the code-quality analysis tool described above.</p>
+        </div>
+        <div class="row">
+          <b>Dean's Honor List</b><span class="when">Fall 2025 · Spring 2026</span>
+          <p>DigiPen Institute of Technology</p>
+        </div>
+        <div class="row">
+          <b>Top prize, Triangle Game Jam</b><span class="when">2025</span>
+          <p>Hosted at Duke University, with teams from Duke, UNC and NC State. C++ programmer on <em>Whiskerhold</em>, a dungeon crawler in Unreal Engine 5.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── Skills ─────────────────────────────────────────── -->
-<section id="skills" style="border-top: 1px solid var(--border-sub);">
+<!-- ── Contact ─────────────────────────────────────── -->
+<section id="contact">
   <div class="container">
-    <p class="sec-label">Technical</p>
-    <h2 class="sec-title">Skills</h2>
-
-    <div class="skills-grid">
-      <div class="skill-group">
-        <h4>Machine Learning</h4>
-        <ul class="skill-list">
-          <li>Deep Learning</li>
-          <li>Neural Networks</li>
-          <li>CNNs / MLPs</li>
-          <li>Transformers / LLMs</li>
-          <li>Backpropagation</li>
-          <li>Regularisation (BN, Dropout)</li>
-        </ul>
+    <div class="contact-box">
+      <div>
+        <h2>Looking for someone who builds the model and the proof that it works?</h2>
+        <p>I'm open to ML and AI engineering roles. The fastest way to reach me is email.</p>
       </div>
-      <div class="skill-group">
-        <h4>ML Engineering</h4>
-        <ul class="skill-list">
-          <li>Feature Engineering</li>
-          <li>Model Evaluation</li>
-          <li>Cross-Validation</li>
-          <li>Training-Data Pipelines</li>
-          <li>Supervised Labeling</li>
-          <li>LLM Agent Loops</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h4>Languages</h4>
-        <ul class="skill-list">
-          <li>Python</li>
-          <li>C++</li>
-          <li>C#</li>
-          <li>Go</li>
-          <li>TypeScript</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h4>AI &amp; Algorithms</h4>
-        <ul class="skill-list">
-          <li>A* (binary min-heap)</li>
-          <li>Grid Hash / Spatial Index</li>
-          <li>Static Analysis / IR</li>
-          <li>Call &amp; Dependency Graphs</li>
-          <li>AI Navigation</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h4>Engines &amp; Frameworks</h4>
-        <ul class="skill-list">
-          <li>Unreal Engine 5 (C++)</li>
-          <li>Unity (C#)</li>
-          <li>Photon Fusion</li>
-          <li>XR Interaction Toolkit</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h4>Graphics</h4>
-        <ul class="skill-list">
-          <li>OpenGL</li>
-          <li>Vulkan</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h4>Tools</h4>
-        <ul class="skill-list">
-          <li>PyTorch</li>
-          <li>NumPy</li>
-          <li>Jupyter Notebooks</li>
-          <li>Git</li>
-          <li>Docker</li>
-          <li>CI/CD</li>
-        </ul>
+      <div class="contact-links">
+        <a href="mailto:huiyu06078@gmail.com">Email <span>huiyu06078@gmail.com</span></a>
+        <a href="https://www.linkedin.com/in/alinachuang/" target="_blank" rel="noopener">LinkedIn <span>in/alinachuang ↗</span></a>
+        <a href="https://github.com/alina0607" target="_blank" rel="noopener">GitHub <span>alina0607 ↗</span></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── Education ─────────────────────────────────────── -->
-<section id="education" style="border-top: 1px solid var(--border-sub);">
-  <div class="container">
-    <p class="sec-label">Academic</p>
-    <h2 class="sec-title">Education</h2>
+</main>
 
-    <div class="edu-list">
-      <div class="edu-item">
-        <div>
-          <div class="edu-school">DigiPen Institute of Technology</div>
-          <div class="edu-degree">M.S. in Computer Science</div>
-          <div class="edu-detail">Research Focus: Large Language Models — building an LLM from scratch</div>
-        </div>
-        <div class="edu-date">Sep 2026 – Present</div>
-      </div>
-      <div class="edu-item">
-        <div>
-          <div class="edu-school">DigiPen Institute of Technology</div>
-          <div class="edu-degree">B.S. in Computer Science in Real-Time Interactive Simulation</div>
-          <div class="edu-detail">GPA: 3.947 / 4.0</div>
-        </div>
-        <div class="edu-date">Sep 2025 – Aug 2026</div>
-      </div>
-      <div class="edu-item">
-        <div>
-          <div class="edu-school">Tamkang University</div>
-          <div class="edu-degree">Bachelor's degree, Computer Science</div>
-        </div>
-        <div class="edu-date">Sep 2016 – Jun 2020</div>
-      </div>
-    </div>
-
-    <p class="sec-label" style="margin-top: 40px;">Recognition</p>
-    <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; color: var(--text);">Awards &amp; Honors</h3>
-    <div class="awards-grid">
-      <div class="award-item">
-        <div class="award-title">Dean's Honor List — Spring 2026</div>
-        <div class="award-detail">Issued by DigiPen Institute of Technology · Apr 2026</div>
-      </div>
-      <div class="award-item">
-        <div class="award-title">Dean's Honor List — Fall 2025</div>
-        <div class="award-detail">Issued by DigiPen Institute of Technology · Dec 2025</div>
-      </div>
-      <div class="award-item" style="grid-column: 1 / -1;">
-        <div class="award-title">Triangle Game Jam Award — Top Prize</div>
-        <div class="award-detail" style="margin-top: 6px; line-height: 1.6;">
-          Issued by Triangle Game Jam · Mar 2025<br>
-          Awarded for outstanding performance in the 2025 Triangle Game Jam, a collaborative game development competition across Duke, UNC, and NC State. Theme: "ACROSS DIMENSIONS." Our team earned the top award among multi-college teams.<br><br>
-          Served as the C++ programmer for <em>Whiskerhold</em>, a dungeon crawler where players survive through a castle's hallway to reach the end. Responsible for gameplay mechanics and performance in Unreal Engine 5.
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Footer ─────────────────────────────────────────── -->
 <footer>
   <div class="container">
     <div class="footer-inner">
-      <div class="footer-links">
-        <a href="https://github.com/alina0607" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/alinachuang/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:huiyu06078@gmail.com">Email</a>
-      </div>
-      <span class="footer-copy">Alina Chuang · Greater Seattle Area, WA</span>
+      <span>Alina Chuang · Redmond, WA</span>
+      <span class="footer-copy">© 2026</span>
     </div>
   </div>
 </footer>
 
-<script>
-  document.querySelectorAll('.project-card').forEach(card => {
-    const dest = card.querySelector('h3 a');
-    if (!dest) return;
-    card.addEventListener('click', function(e) {
-      if (e.target.closest('a, button')) return;
-      window.location.href = dest.href;
-    });
-  });
-</script>
-<script src="glow.js" defer></script>
 </body>
 </html>
