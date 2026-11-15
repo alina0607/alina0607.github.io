@@ -37,7 +37,7 @@
   <div class="hero-bg" aria-hidden="true"><b></b><i></i></div>
   <div class="container">
     <div class="hero-grid">
-      <div>
+      <div class="hero-copy">
         <div class="hero-badge">
           <img src="images/avatar-320.webp" alt="Portrait of Alina Chuang" width="28" height="28">
           <span><b>Alina Chuang</b> · ML Engineer at Autar</span>
@@ -58,18 +58,111 @@
       </div>
 
       <figure class="specimen">
-        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>brush-gpt · 12 samples.webp</span><span class="live">sampling</span></div>
+        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>brush-gpt · 12 stroke-by-stroke samples</span><span class="live">drawing</span></div>
         <div class="specimen-plate">
-          <picture>
-            <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-gallery-final.webp">
-            <img src="images/brush-gpt-gallery.webp" width="320" height="240"
-                 alt="Twelve cats from Brush GPT, each painted stroke by stroke in a four-column, three-row grid">
-          </picture>
+          <div class="cat-gallery" role="list" aria-label="Twelve Brush GPT cats, four across and three rows">
+            <figure class="cat-sample" role="listitem">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-cats/seed0_cat32.webp">
+                <img src="https://raw.githubusercontent.com/alina0607/brush-gpt/main/docs/figures/brushgpt_part12000_E1_seed0_cat32.gif" width="160" height="160"
+                     alt="Brush GPT cat, seed 0, sample 32, painted stroke by stroke" loading="eager">
+              </picture>
+              <figcaption>seed 0 · #32</figcaption>
+            </figure>
+            <figure class="cat-sample" role="listitem">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-cats/seed0_cat44.webp">
+                <img src="https://raw.githubusercontent.com/alina0607/brush-gpt/main/docs/figures/brushgpt_part12000_E1_seed0_cat44.gif" width="160" height="160"
+                     alt="Brush GPT cat, seed 0, sample 44, painted stroke by stroke" loading="eager">
+              </picture>
+              <figcaption>seed 0 · #44</figcaption>
+            </figure>
+            <figure class="cat-sample" role="listitem">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-cats/seed3_cat01.webp">
+                <img src="https://raw.githubusercontent.com/alina0607/brush-gpt/main/docs/figures/brushgpt_part12000_E1_seed3_cat01.gif" width="160" height="160"
+                     alt="Brush GPT cat, seed 3, sample 1, painted stroke by stroke" loading="eager">
+              </picture>
+              <figcaption>seed 3 · #1</figcaption>
+            </figure>
+            <figure class="cat-sample" role="listitem">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-cats/seed3_cat05.webp">
+                <img src="https://raw.githubusercontent.com/alina0607/brush-gpt/main/docs/figures/brushgpt_part12000_E1_seed3_cat05.gif" width="160" height="160"
+                     alt="Brush GPT cat, seed 3, sample 5, painted stroke by stroke" loading="eager">
+              </picture>
+              <figcaption>seed 3 · #5</figcaption>
+            </figure>
+            <figure class="cat-sample" role="listitem">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-cats/seed3_cat08.webp">
+                <img src="https://raw.githubusercontent.com/alina0607/brush-gpt/main/docs/figures/brushgpt_part12000_E1_seed3_cat08.gif" width="160" height="160"
+                     alt="Brush GPT cat, seed 3, sample 8, painted stroke by stroke" loading="eager">
+              </picture>
+              <figcaption>seed 3 · #8</figcaption>
+            </figure>
+            <figure class="cat-sample" role="listitem">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-cats/seed3_cat11.webp">
+                <img src="https://raw.githubusercontent.com/alina0607/brush-gpt/main/docs/figures/brushgpt_part12000_E1_seed3_cat11.gif" width="160" height="160"
+                     alt="Brush GPT cat, seed 3, sample 11, painted stroke by stroke" loading="eager">
+              </picture>
+              <figcaption>seed 3 · #11</figcaption>
+            </figure>
+            <figure class="cat-sample" role="listitem">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-cats/seed3_cat23.webp">
+                <img src="https://raw.githubusercontent.com/alina0607/brush-gpt/main/docs/figures/brushgpt_part12000_E1_seed3_cat23.gif" width="160" height="160"
+                     alt="Brush GPT cat, seed 3, sample 23, painted stroke by stroke" loading="eager">
+              </picture>
+              <figcaption>seed 3 · #23</figcaption>
+            </figure>
+            <figure class="cat-sample" role="listitem">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-cats/seed3_cat19.webp">
+                <img src="https://raw.githubusercontent.com/alina0607/brush-gpt/main/docs/figures/brushgpt_part12000_E1_seed3_cat19.gif" width="160" height="160"
+                     alt="Brush GPT cat, seed 3, sample 19, painted stroke by stroke" loading="eager">
+              </picture>
+              <figcaption>seed 3 · #19</figcaption>
+            </figure>
+            <figure class="cat-sample" role="listitem">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-cats/seed3_cat31.webp">
+                <img src="https://raw.githubusercontent.com/alina0607/brush-gpt/main/docs/figures/brushgpt_part12000_E1_seed3_cat31.gif" width="160" height="160"
+                     alt="Brush GPT cat, seed 3, sample 31, painted stroke by stroke" loading="eager">
+              </picture>
+              <figcaption>seed 3 · #31</figcaption>
+            </figure>
+            <figure class="cat-sample" role="listitem">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-cats/seed3_cat29.webp">
+                <img src="https://raw.githubusercontent.com/alina0607/brush-gpt/main/docs/figures/brushgpt_part12000_E1_seed3_cat29.gif" width="160" height="160"
+                     alt="Brush GPT cat, seed 3, sample 29, painted stroke by stroke" loading="eager">
+              </picture>
+              <figcaption>seed 3 · #29</figcaption>
+            </figure>
+            <figure class="cat-sample" role="listitem">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-cats/seed3_cat35.webp">
+                <img src="https://raw.githubusercontent.com/alina0607/brush-gpt/main/docs/figures/brushgpt_part12000_E1_seed3_cat35.gif" width="160" height="160"
+                     alt="Brush GPT cat, seed 3, sample 35, painted stroke by stroke" loading="eager">
+              </picture>
+              <figcaption>seed 3 · #35</figcaption>
+            </figure>
+            <figure class="cat-sample" role="listitem">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/brush-gpt-cats/seed3_cat41.webp">
+                <img src="https://raw.githubusercontent.com/alina0607/brush-gpt/main/docs/figures/brushgpt_part12000_E1_seed3_cat41.gif" width="160" height="160"
+                     alt="Brush GPT cat, seed 3, sample 41, painted stroke by stroke" loading="eager">
+              </picture>
+              <figcaption>seed 3 · #41</figcaption>
+            </figure>
+          </div>
         </div>
         <figcaption>
           <span class="eyebrow">Model output · Brush GPT</span>
-          Twelve samples shown together. Each face is replayed stroke by stroke, then the eye part model
-          draws its eyes. The cover selection is hand picked; these are the same samples shown in the README.
+          The 12 hand-picked samples shown in the README. Each original animation plays the whole-face strokes first,
+          then the eye part model's strokes. The README results table still shows one sample per cat, nothing picked.
         </figcaption>
       </figure>
     </div>
