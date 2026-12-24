@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=star-pages">
 </head>
 <body>
 
@@ -61,40 +61,21 @@
       <!-- Main content -->
       <article class="prose">
 
-        <h2>Overview</h2>
+        <h2 class="step"><b aria-hidden="true">S</b>Situation</h2>
+        <p>As AI-generated images become increasingly photorealistic, detecting synthetic content is a growing challenge in computer vision.</p>
         <p>
-          As AI-generated images become increasingly photorealistic, detecting synthetic content
-          is a growing challenge in computer vision. This project explores how different neural
-          network architectures — from a hand-built MLP to a convolutional network — perform on
-          the same binary classification task: is this image <strong>real</strong> or
-          <strong>AI-generated</strong>?
-        </p>
-        <p>
-          The project takes two approaches. First, an MLP implemented entirely from scratch in
-          NumPy to understand the underlying mechanics. Second, a CNN in PyTorch to demonstrate
-          real-world performance and compare against the baseline.
+          <strong>CIFAKE: Real and AI-Generated Synthetic Images</strong> (Kaggle).
+          100,000 training images (50K real / 50K fake) and 20,000 test images at 32×32 RGB.
+          Real images sourced from CIFAR-10; fake images generated using Stable Diffusion v1.4.
         </p>
 
-        <div class="result-grid">
-          <div class="result-box">
-            <div class="val">96.47%</div>
-            <div class="lbl">Best Test Accuracy</div>
-          </div>
-          <div class="result-box">
-            <div class="val">100K</div>
-            <div class="lbl">Training Images</div>
-          </div>
-          <div class="result-box">
-            <div class="val">0.76%</div>
-            <div class="lbl">Train/Test Gap</div>
-          </div>
-          <div class="result-box">
-            <div class="val">50ep</div>
-            <div class="lbl">Final Model</div>
-          </div>
-        </div>
+        <h2 class="step"><b aria-hidden="true">T</b>Task</h2>
+        <p>Answer one question for every image: is it <strong>real</strong> or <strong>AI-generated</strong>? The project explores how different neural network architectures, from a hand-built MLP to a convolutional network, perform on the same binary classification task.</p>
 
-        <h2>Approach 1 — MLP from Scratch (NumPy)</h2>
+        <h2 class="step"><b aria-hidden="true">A</b>Action</h2>
+        <p>I took two approaches. First, an MLP implemented entirely from scratch in NumPy to understand the underlying mechanics. Second, a CNN in PyTorch to demonstrate real-world performance and compare against the baseline.</p>
+
+        <h3>Approach 1 — MLP from Scratch (NumPy)</h3>
         <p>
           Built without any deep learning framework. Every component is implemented manually:
           parameter initialisation (He scaling), forward propagation, cost computation
@@ -102,14 +83,14 @@
           Both full-batch and mini-batch variants were implemented.
         </p>
 
-        <h3>2-Layer Network</h3>
+        <h4>2-Layer Network</h4>
         <p>Architecture: <code style="font-family: var(--mono); font-size: .85em; color: var(--accent);">LINEAR → ReLU → LINEAR → Sigmoid</code></p>
         <ul>
           <li>Full-batch (7000 epochs): <strong>75.44%</strong> test accuracy</li>
           <li>Mini-batch (100 epochs): <strong>78.40%</strong> test accuracy</li>
         </ul>
 
-        <h3>4-Layer Network</h3>
+        <h4>4-Layer Network</h4>
         <p>Architecture: <code style="font-family: var(--mono); font-size: .85em; color: var(--accent);">[LINEAR → ReLU] × 3 → LINEAR → Sigmoid</code></p>
         <ul>
           <li>Full-batch (7000 epochs): <strong>76.44%</strong> test accuracy</li>
@@ -123,12 +104,12 @@ b = np.zeros((n_out, 1))
 // Mini-batch gradient descent with decay
 lr = lr_0 / (1 + decay_rate * epoch)</div>
 
-        <h2>Approach 2 — CNN (PyTorch)</h2>
+        <h3>Approach 2 — CNN (PyTorch)</h3>
         <p>
           Three progressively improved CNN versions, each addressing overfitting from the previous.
         </p>
 
-        <h3>Baseline CNN</h3>
+        <h4>Baseline CNN</h4>
         <div class="code-block">Input (3, 32, 32)
   → Conv1 (32 filters, 3×3) → ReLU → MaxPool(2×2)   # (32, 16, 16)
   → Conv2 (64 filters, 3×3) → ReLU → MaxPool(2×2)   # (64,  8,  8)
@@ -137,14 +118,14 @@ lr = lr_0 / (1 + decay_rate * epoch)</div>
   → FC2 (512  → 1)          → Sigmoid</div>
         <p>Train: 99.39% / Test: 95.08% / Gap: <strong>4.31%</strong></p>
 
-        <h3>CNN + Dropout</h3>
+        <h4>CNN + Dropout</h4>
         <p>
           Dropout(0.5) inserted after FC1's ReLU, randomly zeroing 50% of neurons per batch
           to reduce memorisation.
         </p>
         <p>Train: 99.89% / Test: 95.91% / Gap: <strong>3.98%</strong></p>
 
-        <h3>CNNv3 — Augmentation + BatchNorm + Dropout (Best)</h3>
+        <h4>CNNv3 — Augmentation + BatchNorm + Dropout (Best)</h4>
         <p>Three regularisation techniques combined:</p>
 
         <table class="compare-table">
@@ -180,8 +161,28 @@ lr = lr_0 / (1 + decay_rate * epoch)</div>
 Trained for 50 epochs (augmentation requires more epochs to converge)
 Train: 97.22% / Test: 96.47% / Gap: 0.76%</div>
 
-        <h2>Results Summary</h2>
+        <h2 class="step"><b aria-hidden="true">R</b>Result</h2>
+        <p>The best model, a CNN with all three regularisation techniques, reaches <strong>96.47%</strong> on the test images.</p>
+        <div class="result-grid">
+          <div class="result-box">
+            <div class="val">96.47%</div>
+            <div class="lbl">Best Test Accuracy</div>
+          </div>
+          <div class="result-box">
+            <div class="val">100K</div>
+            <div class="lbl">Training Images</div>
+          </div>
+          <div class="result-box">
+            <div class="val">0.76%</div>
+            <div class="lbl">Train/Test Gap</div>
+          </div>
+          <div class="result-box">
+            <div class="val">50ep</div>
+            <div class="lbl">Final Model</div>
+          </div>
+        </div>
 
+        <h3>All models</h3>
         <table class="compare-table">
           <thead>
             <tr><th>Model</th><th>Train</th><th>Test</th><th>Gap</th></tr>
@@ -239,13 +240,6 @@ Train: 97.22% / Test: 96.47% / Gap: 0.76%</div>
           The real challenge was closing the train/test gap, which required combining all three
           regularisation techniques.
         </div>
-
-        <h2>Dataset</h2>
-        <p>
-          <strong>CIFAKE: Real and AI-Generated Synthetic Images</strong> (Kaggle).
-          100,000 training images (50K real / 50K fake) and 20,000 test images at 32×32 RGB.
-          Real images sourced from CIFAR-10; fake images generated using Stable Diffusion v1.4.
-        </p>
 
       </article>
 

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=star-pages">
 </head>
 <body>
 
@@ -61,36 +61,49 @@
     <div class="proj-grid">
 
       <article class="prose">
-        <h2>Overview</h2>
-        <p>
-          Free-hand sketch recognition is image classification for drawings made by people, not cameras:
-          a few quick strokes, no texture or colour, and everyone draws a cat differently. This CNN
-          recognises sketches across all 345 categories of Google's Quick, Draw! dataset, trained from
-          scratch in PyTorch. It is the vision half of <a href="sell-anything.html">Sell Anything</a>.
-        </p>
+
+        <h2 class="step"><b aria-hidden="true">S</b>Situation</h2>
+        <p>Free-hand sketch recognition is image classification for drawings made by people, not cameras: a few quick strokes, no texture or colour, and everyone draws a cat differently.</p>
         <div class="video-thumb">
           <img src="images/sketch-grid.png" alt="32 Quick, Draw! sketches from 32 categories" loading="lazy">
         </div>
-        <div class="result-grid">
-          <div class="result-box">
-            <div class="val">72.4%</div>
-            <div class="lbl">Top-1 Accuracy</div>
-          </div>
-          <div class="result-box">
-            <div class="val">87.6%</div>
-            <div class="lbl">Top-3 Accuracy</div>
-          </div>
-          <div class="result-box">
-            <div class="val">345</div>
-            <div class="lbl">Classes</div>
-          </div>
-          <div class="result-box">
-            <div class="val">4.8M</div>
-            <div class="lbl">Train Drawings</div>
-          </div>
-        </div>
 
-        <h2>Upgrade of AI Image Detector</h2>
+        <h2 class="step"><b aria-hidden="true">T</b>Task</h2>
+        <p>Recognise sketches across all 345 categories of Google's Quick, Draw! dataset with a CNN trained from scratch in PyTorch. It is the vision half of <a href="sell-anything.html">Sell Anything</a>. The game shows the top three guesses and lets the player pick, so top-3 is the number that matters in play.</p>
+
+        <h2 class="step"><b aria-hidden="true">A</b>Action</h2>
+        <h3>Data at Scale</h3>
+        <p>
+          Quick, Draw! holds 50.4 million drawings (39.5 GB as 28×28 bitmaps). Each category is one
+          file of about 100 MB, so the pipeline downloads only the slice it needs with HTTP range
+          requests. The current model trains on 4,830,000 drawings (14,000 per class) and is evaluated
+          on 172,500 drawings it never saw (500 per class). Training on 2.8× more drawings than the first
+          version (5,000 per class) raised top-1 accuracy by 0.8 points, a sign that data volume is no longer
+          the bottleneck: the next gains have to come from the model.
+        </p>
+
+        <h3>Network</h3>
+        <table class="compare-table">
+          <thead><tr><th>Stage</th><th>Layers</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td>Block 1</td><td>2 × (3×3 conv, 64) + BatchNorm + ReLU, max-pool</td><td>64 × 14 × 14</td></tr>
+            <tr><td>Block 2</td><td>2 × (3×3 conv, 128) + BatchNorm + ReLU, max-pool</td><td>128 × 7 × 7</td></tr>
+            <tr><td>Block 3</td><td>3×3 conv, 256 + BatchNorm + ReLU, max-pool</td><td>256 × 3 × 3</td></tr>
+            <tr><td>Head</td><td>dropout → linear 2304 → 512 + BatchNorm + ReLU → dropout → linear 512 → 345</td><td>class scores</td></tr>
+          </tbody>
+        </table>
+        <p>1,912,985 parameters. Training: SGD with momentum and a one-cycle learning-rate schedule, with random rotation, shift and scale augmentation on the GPU.</p>
+
+        <h3>Matching the Player's Strokes</h3>
+        <p>
+          A model is only as good as the match between what it trained on and what it sees. Player
+          strokes are rasterised the way Quick, Draw! made its bitmaps: scaled, resampled, simplified
+          with Ramer–Douglas–Peucker, centred with padding and anti-aliased down to 28×28. Rendering
+          the dataset's raw strokes this way reproduces the official bitmaps with a
+          <strong>pixel correlation of 0.996</strong>.
+        </p>
+
+        <h3>Upgrade of AI Image Detector</h3>
         <p>
           This project starts from the same building blocks as my earlier
           <a href="ai-detector.html">AI Image Detector</a> (3×3 convolutions, BatchNorm, Dropout,
@@ -110,38 +123,28 @@
           </tbody>
         </table>
 
-        <h2>Data at Scale</h2>
-        <p>
-          Quick, Draw! holds 50.4 million drawings (39.5 GB as 28×28 bitmaps). Each category is one
-          file of about 100 MB, so the pipeline downloads only the slice it needs with HTTP range
-          requests. The current model trains on 4,830,000 drawings (14,000 per class) and is evaluated
-          on 172,500 drawings it never saw (500 per class). Training on 2.8× more drawings than the first
-          version (5,000 per class) raised top-1 accuracy by 0.8 points, a sign that data volume is no longer
-          the bottleneck: the next gains have to come from the model.
-        </p>
+        <h2 class="step"><b aria-hidden="true">R</b>Result</h2>
+        <p>On 172,500 drawings it never saw, the right category is among the top three guesses 87.6% of the time.</p>
+        <div class="result-grid">
+          <div class="result-box">
+            <div class="val">72.4%</div>
+            <div class="lbl">Top-1 Accuracy</div>
+          </div>
+          <div class="result-box">
+            <div class="val">87.6%</div>
+            <div class="lbl">Top-3 Accuracy</div>
+          </div>
+          <div class="result-box">
+            <div class="val">345</div>
+            <div class="lbl">Classes</div>
+          </div>
+          <div class="result-box">
+            <div class="val">4.8M</div>
+            <div class="lbl">Train Drawings</div>
+          </div>
+        </div>
 
-        <h2>Network</h2>
-        <table class="compare-table">
-          <thead><tr><th>Stage</th><th>Layers</th><th>Output</th></tr></thead>
-          <tbody>
-            <tr><td>Block 1</td><td>2 × (3×3 conv, 64) + BatchNorm + ReLU, max-pool</td><td>64 × 14 × 14</td></tr>
-            <tr><td>Block 2</td><td>2 × (3×3 conv, 128) + BatchNorm + ReLU, max-pool</td><td>128 × 7 × 7</td></tr>
-            <tr><td>Block 3</td><td>3×3 conv, 256 + BatchNorm + ReLU, max-pool</td><td>256 × 3 × 3</td></tr>
-            <tr><td>Head</td><td>dropout → linear 2304 → 512 + BatchNorm + ReLU → dropout → linear 512 → 345</td><td>class scores</td></tr>
-          </tbody>
-        </table>
-        <p>1,912,985 parameters. Training: SGD with momentum and a one-cycle learning-rate schedule, with random rotation, shift and scale augmentation on the GPU.</p>
-
-        <h2>Matching the Player's Strokes</h2>
-        <p>
-          A model is only as good as the match between what it trained on and what it sees. Player
-          strokes are rasterised the way Quick, Draw! made its bitmaps: scaled, resampled, simplified
-          with Ramer–Douglas–Peucker, centred with padding and anti-aliased down to 28×28. Rendering
-          the dataset's raw strokes this way reproduces the official bitmaps with a
-          <strong>pixel correlation of 0.996</strong>.
-        </p>
-
-        <h2>In Progress — Why CNN Beats MLP, Measured</h2>
+        <h3>In Progress — Why CNN Beats MLP, Measured</h3>
         <p>
           A step-by-step notebook rebuilds the model from a random guess upward and measures what each
           step buys. Baselines so far (3 categories): random guessing 34.3%, nearest average image
@@ -153,6 +156,7 @@
           <li><strong>Shift test</strong>: move drawings a few pixels and compare the drop</li>
           <li><strong>Data efficiency</strong>: 100 vs 800 drawings per class</li>
         </ul>
+
       </article>
 
       <aside class="proj-sidebar">

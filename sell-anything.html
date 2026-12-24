@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=star-pages">
 </head>
 <body>
 
@@ -60,7 +60,8 @@
     <div class="proj-grid">
 
       <article class="prose">
-        <h2>Overview</h2>
+
+        <h2 class="step"><b aria-hidden="true">S</b>Situation</h2>
         <p>
           <strong>Sell Anything</strong> is a game built end-to-end from scratch. The player draws
           something with the mouse, a classifier recognises it, and three to five AI buyers, each with
@@ -71,26 +72,12 @@
         <div class="video-thumb">
           <img src="images/bidgpt-round-papers.svg" alt="Ines asks about papers; Alina answers that the cat is a pure Ragdoll without papers; BidGPT writes four buyers: only the collector lowers her offer" loading="lazy">
         </div>
-        <div class="result-grid">
-          <div class="result-box">
-            <div class="val">71M</div>
-            <div class="lbl">BidGPT Parameters</div>
-          </div>
-          <div class="result-box">
-            <div class="val">345</div>
-            <div class="lbl">Sketch Classes</div>
-          </div>
-          <div class="result-box">
-            <div class="val">259</div>
-            <div class="lbl">Sellable Items</div>
-          </div>
-          <div class="result-box">
-            <div class="val">3</div>
-            <div class="lbl">Render Backends</div>
-          </div>
-        </div>
 
-        <h2>Architecture</h2>
+        <h2 class="step"><b aria-hidden="true">T</b>Task</h2>
+        <p>Build the buyers: one model that hears the seller's answer as each person in the room, moves every offer in the right direction, and explains the move in that buyer's own words. No pretrained weights, no API.</p>
+
+        <h2 class="step"><b aria-hidden="true">A</b>Action</h2>
+        <h3>Architecture</h3>
         <p>
           Two processes talk over newline-delimited JSON on localhost: a C++ game, and a Python ML
           service that holds the sketch classifier, the price engine and the buyer model.
@@ -101,7 +88,7 @@
   game:   canvas, confirm,                buyers: item schemas, price engine, host
           round UI                        llm:    tokenizer, GPT, pre-training, SFT</div>
 
-        <h2>BidGPT: one model, a room of buyers</h2>
+        <h3>BidGPT: one model, a room of buyers</h3>
         <p>
           BidGPT is a 71M-parameter Llama-style decoder (RMSNorm, RoPE, SwiGLU, grouped-query
           attention, KV cache) with its own SentencePiece tokenizer. It was pre-trained on 1.28B tokens
@@ -118,13 +105,8 @@
           <li><strong>Where the sales come from:</strong> larger LLMs wrote them as teachers, and every line was checked against the price engine's rules. BidGPT learns only from that text, never from a teacher's weights.</li>
           <li><strong>Improved only through data and training,</strong> and measured on sales held out of training.</li>
         </ul>
-        <div class="callout">
-          <strong>A controlled data experiment:</strong> when the training data for "sheds very little"
-          went from 0 to 15 reactions, the allergic buyer went from lowering their offer 98% of the time
-          to raising it 99% of the time, on held-out sales.
-        </div>
 
-        <h2>The first buyer model (v1 to v4)</h2>
+        <h3>The first buyer model (v1 to v4)</h3>
         <p>
           Before BidGPT, a 12.9M-parameter GPT, pre-trained on 100M FineWeb-Edu tokens and fine-tuned on
           dialogue the price engine generates, wrote what buyers say about any drawn item and judged how
@@ -153,7 +135,7 @@
           at all: it writes a placeholder and the engine fills in the name.
         </div>
 
-        <h2>Sketch Classifier</h2>
+        <h3>Sketch Classifier</h3>
         <p>
           A VGG-style CNN over all 345 Quick, Draw! categories (72.4% top-1, 87.6% top-3 on held-out
           drawings). Player strokes are rasterised exactly the way the dataset made its bitmaps, with a
@@ -161,19 +143,57 @@
           <a href="sketch-recognition.html">Sketch Recognition</a> page.
         </p>
 
-        <h2>Engine</h2>
+        <h3>Engine</h3>
         <ul>
           <li>Rendering backend chosen at run time: batched OpenGL, DigiPen's DGL, or a headless backend for tests</li>
           <li>Bitmap-font text, textures, sprite sheets and animation on every backend</li>
           <li>A compatibility layer runs DGL programs on macOS and Linux, so the DGL backend is built and tested off Windows too</li>
         </ul>
 
-        <h2>Engineering</h2>
+        <h3>Engineering</h3>
         <p>
           One command runs every check, cheapest first: lint, Python tests, the C++ build, engine
           tests, an end-to-end round (the real game, headless, against the real server), data
           freshness, a model regression check, and a static-analysis gate on new findings.
         </p>
+
+        <h2 class="step"><b aria-hidden="true">R</b>Result</h2>
+        <p>The current version, B7, moves offers the right way 81.8% of the time on sales it was never trained on.</p>
+        <table class="compare-table">
+        <thead>
+          <tr><th>Offer moved the right way</th><th>B5</th><th>B6</th><th>B7</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Two play-tested sales, replayed 10×</td><td>57%</td><td>71%</td><td><strong>91%</strong></td></tr>
+          <tr><td>The round about a cat with FIV</td><td>18/40</td><td>3/40</td><td><strong>40/40</strong></td></tr>
+          <tr><td>Held-out sales <span>(never trained on)</span></td><td>—</td><td>79.4%</td><td><strong>81.8%</strong></td></tr>
+        </tbody>
+      </table>
+        <p>B7's new data targeted what the play sessions exposed, so the held-out sales are the independent check.</p>
+        <div class="callout">
+          <strong>A controlled data experiment:</strong> when the training data for "sheds very little"
+          went from 0 to 15 reactions, the allergic buyer went from lowering their offer 98% of the time
+          to raising it 99% of the time, on held-out sales.
+        </div>
+        <div class="result-grid">
+          <div class="result-box">
+            <div class="val">71M</div>
+            <div class="lbl">BidGPT Parameters</div>
+          </div>
+          <div class="result-box">
+            <div class="val">345</div>
+            <div class="lbl">Sketch Classes</div>
+          </div>
+          <div class="result-box">
+            <div class="val">259</div>
+            <div class="lbl">Sellable Items</div>
+          </div>
+          <div class="result-box">
+            <div class="val">3</div>
+            <div class="lbl">Render Backends</div>
+          </div>
+        </div>
+
       </article>
 
       <aside class="proj-sidebar">

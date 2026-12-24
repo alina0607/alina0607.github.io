@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=star-pages">
 </head>
 <body>
 
@@ -67,47 +67,23 @@
       <!-- Main content -->
       <article class="prose">
 
-        <h2>Overview</h2>
-        <p>
-          A scalable city traffic simulation in Unreal Engine 5 supporting 100+ concurrent
-          AI vehicles with smooth lane-change logic, dynamic spawning/despawning, and sub-frame
-          recovery behaviours. The system is organised into three layers executing at different
-          frequencies: graph construction (once at load), navigation (on demand), and motion
-          control (every tick).
-        </p>
-        <p>
-          The article accompanying this project walks through two performance-critical
-          optimisations — Grid Hash junction detection and A* min-heap pathfinding — and the
-          steering model that ties them together.
-        </p>
+        <h2 class="step"><b aria-hidden="true">S</b>Situation</h2>
+        <p>A city needs traffic that looks alive: many vehicles, each finding its own way. Simple methods do not scale to that. Finding the junctions of 100 roads by brute force takes 400,000,000 distance computations at startup, and a route search that scans its whole open set at every step gets slower with every road.</p>
 
-        <div class="result-grid">
-          <div class="result-box">
-            <div class="val">100+</div>
-            <div class="lbl">AI Vehicles</div>
-          </div>
-          <div class="result-box">
-            <div class="val">400×</div>
-            <div class="lbl">Junction Speedup</div>
-          </div>
-          <div class="result-box">
-            <div class="val">O(N)</div>
-            <div class="lbl">Detection Complexity</div>
-          </div>
-          <div class="result-box">
-            <div class="val">O(V+E)logV</div>
-            <div class="lbl">Pathfinding</div>
-          </div>
-        </div>
+        <h2 class="step"><b aria-hidden="true">T</b>Task</h2>
+        <p>Build a scalable city traffic simulation in Unreal Engine 5 supporting 100+ concurrent AI vehicles, with smooth lane-change logic, dynamic spawning/despawning, and sub-frame recovery behaviours, within a real-time frame budget.</p>
 
-        <h2>Optimisation 1 — Grid Hash Junction Detection</h2>
+        <h2 class="step"><b aria-hidden="true">A</b>Action</h2>
+        <p>I organised the system into three layers executing at different frequencies: graph construction (once at load), navigation (on demand), and motion control (every tick). Two performance-critical optimisations, Grid Hash junction detection and A* min-heap pathfinding, and the steering model that ties them together are described below.</p>
+
+        <h3>Optimisation 1 — Grid Hash Junction Detection</h3>
         <p>
           Before any vehicle can navigate, the system needs to know where roads intersect.
           Two roads meet wherever their spline sample points are within a detection radius
           of each other.
         </p>
 
-        <h3>The Problem: Brute-Force O(R² × S²)</h3>
+        <h4>The Problem: Brute-Force O(R² × S²)</h4>
         <p>
           With R roads and S sample points per road, a naive implementation compares every
           sample on road A against every sample on road B, for every road pair — four nested
@@ -122,7 +98,7 @@ for (int32 A = 0; A &lt; Roads; ++A)
       for (Sample& SB : Samples[B])
         // compute distance(SA, SB)</div>
 
-        <h3>The Solution: Grid Hash O(N)</h3>
+        <h4>The Solution: Grid Hash O(N)</h4>
         <p>
           The optimised implementation divides the world into uniform cells of side length
           <code style="font-family:var(--mono);color:var(--accent);font-size:.85em">CellSize</code>.
@@ -177,13 +153,13 @@ for (int32 DX = -1; DX &lt;= 1; ++DX)
           </tbody>
         </table>
 
-        <h2>Optimisation 2 — A* Binary Min-Heap</h2>
+        <h3>Optimisation 2 — A* Binary Min-Heap</h3>
         <p>
           Each vehicle runs A* to find a route to its destination. The heuristic is
           Euclidean distance between node world positions.
         </p>
 
-        <h3>Original: O(n²) Linear Scan</h3>
+        <h4>Original: O(n²) Linear Scan</h4>
         <p>
           The original open set was a plain <code style="font-family:var(--mono);color:var(--accent);font-size:.85em">TArray&lt;int32&gt;</code>.
           Finding the lowest F-score required a full linear scan, and removing it required
@@ -191,7 +167,7 @@ for (int32 DX = -1; DX &lt;= 1; ++DX)
           — also O(n). Both repeat once per expanded node, making the total search <strong>O(n²)</strong>.
         </p>
 
-        <h3>Optimised: O((V+E) log V) with Lazy Deletion</h3>
+        <h4>Optimised: O((V+E) log V) with Lazy Deletion</h4>
         <p>
           The replacement uses Unreal's built-in <code style="font-family:var(--mono);color:var(--accent);font-size:.85em">HeapPush</code>
           and <code style="font-family:var(--mono);color:var(--accent);font-size:.85em">HeapPop</code>
@@ -235,7 +211,7 @@ while (OpenHeap.Num() &gt; 0) {
           </tbody>
         </table>
 
-        <h2>Pursuit Point Steering</h2>
+        <h3>Pursuit Point Steering</h3>
         <p>
           Each tick the vehicle steers toward a look-ahead point on the path rather than the
           nearest spline position. Look-ahead distance scales with speed:
@@ -248,7 +224,7 @@ while (OpenHeap.Num() &gt; 0) {
           This handles cross-segment look-ahead seamlessly without gaps or jumps.
         </p>
 
-        <h2>Turn Signal &amp; Direction Detection</h2>
+        <h3>Turn Signal &amp; Direction Detection</h3>
         <p>
           When a new segment is added, <code style="font-family:var(--mono);color:var(--accent);font-size:.85em">ComputeTurnAtJunction</code>
           classifies the upcoming junction using dot product and cross product:
@@ -263,6 +239,26 @@ while (OpenHeap.Num() &gt; 0) {
           The result drives both the blinker activator and the Hermite arc radius scaler
           for outer-lane junction smoothing.
         </p>
+
+        <h2 class="step"><b aria-hidden="true">R</b>Result</h2>
+        <div class="result-grid">
+          <div class="result-box">
+            <div class="val">100+</div>
+            <div class="lbl">AI Vehicles</div>
+          </div>
+          <div class="result-box">
+            <div class="val">400×</div>
+            <div class="lbl">Junction Speedup</div>
+          </div>
+          <div class="result-box">
+            <div class="val">O(N)</div>
+            <div class="lbl">Detection Complexity</div>
+          </div>
+          <div class="result-box">
+            <div class="val">O(V+E)logV</div>
+            <div class="lbl">Pathfinding</div>
+          </div>
+        </div>
 
         <div class="callout">
           <strong>The combination of Grid Hash startup analysis and binary heap per-query search
