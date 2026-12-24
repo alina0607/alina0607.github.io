@@ -472,3 +472,15 @@ footer { padding: 36px 0 44px; }
   .prose { padding: 26px 20px; border-radius: 20px; }
   .proj-sidebar { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 720px) { .nav-links a[href$='#recommendations'] { display: none; } }
+
+/* Small phones: the whole menu has to fit, with the Contact button */
+@media (max-width: 440px) {
+  .nav-inner { padding-left: 14px; gap: 8px; }
+  .nav-logo { font-size: .94rem; gap: 7px; }
+  .nav-logo::before { width: 8px; height: 8px; }
+  .nav-links { gap: 0; }
+  .nav-links a { font-size: .8rem; padding: 8px 4px; }
+  .nav-links .nav-cta { padding: 8px 11px; margin-left: 4px; }
+}
+@media (max-width: 359px) { .nav-links a[href$='#experience'] { display: none; } }
