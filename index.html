@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alina Chuang — Machine Learning Engineer</title>
-  <meta name="description" content="Machine Learning Engineer at Autar and M.S. researcher at DigiPen. Transformers trained from scratch, generative models, and the held-out evaluations that show what they learned.">
+  <meta name="description" content="Machine Learning Engineer at Autar and M.S. researcher at DigiPen. Transformers trained from scratch, a robot arm that learned in simulation, and the held-out evaluations that show what they learned.">
   <meta property="og:title" content="Alina Chuang — Machine Learning Engineer">
-  <meta property="og:description" content="Transformers trained from scratch, generative models, and the held-out evaluations that show what they learned.">
+  <meta property="og:description" content="Transformers trained from scratch, a robot arm that learned in simulation, and the held-out evaluations that show what they learned.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alina0607.github.io/">
   <meta name="color-scheme" content="light">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=viewport-fit-12cats">
+  <link rel="stylesheet" href="style.css?v=star-robot-arm">
 </head>
 <body>
 
@@ -49,6 +49,7 @@
           large language models and generative transformers. I write the whole stack myself
           (tokenizer, architecture, pre-training, fine-tuning, held-out evaluation) and ship it
           inside real software: a C++ game, a code-analysis platform, a recommendation pipeline.
+          Lately I also take learned skills from simulation to a real robot arm.
         </p>
         <div class="hero-ctas">
           <a href="#projects" class="btn btn-primary">Selected work</a>
@@ -180,19 +181,126 @@
     <div class="sec-head">
       <div>
         <p class="sec-label">Selected work</p>
-        <h2 class="sec-title">Models built end to end</h2>
+        <h2 class="sec-title">Projects built end to end</h2>
       </div>
       <p class="sec-lede">
-        Implemented in PyTorch from the attention layer up and trained from scratch. Where a pretrained
-        component appears (CLIP, SAM, Sentence-T5) it is frozen and named. Results are measured on data
+        Each one told as situation, task, action and result. Most models are written in PyTorch and trained
+        from scratch; where I start from a pretrained one, it is named. Results are measured on data
         held out of training.
       </p>
     </div>
 
-    <!-- 01 BidGPT -->
-    <article class="case" id="bidgpt">
+    <!-- 01 Robot arm -->
+    <article class="case" id="robot-arm">
       <header class="case-head">
         <span class="case-no">01</span>
+        <div>
+          <h3 class="case-title"><a href="https://github.com/alina0607/find-clear-fetch" target="_blank" rel="noopener">Robot Arm for Fragile Snacks</a></h3>
+          <p class="case-kicker">Say it, and a low-cost SO-101 arm lays out fragile snacks as a heart. It learned to grasp in simulation and repairs its own mistakes on the real table.</p>
+        </div>
+        <div class="case-links">
+          <a class="link-chip" href="https://youtu.be/xwHNgwFp350" target="_blank" rel="noopener">Film ↗</a>
+          <a class="link-chip" href="https://github.com/alina0607/find-clear-fetch" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </header>
+      <figure class="figure case-film">
+        <a class="film" href="https://youtu.be/xwHNgwFp350" data-youtube="xwHNgwFp350" target="_blank" rel="noopener" aria-label="Play the film of the real robot arm, 6 minutes">
+          <img src="images/robot-arm.webp" width="1280" height="720" alt="A white SO-101 robot arm holds a small brown snack above a wooden table, next to a pile of about twenty more">
+          <span class="film-play" aria-hidden="true"></span>
+          <span class="film-tag">Real arm · 6 min · with sound</span>
+        </a>
+        <figcaption>One spoken sentence, 12 snacks, five corrections it made by itself. For this run, the breaks for warm motors and the check for sudden movements were switched off.</figcaption>
+      </figure>
+      <div class="case-body">
+        <div class="case-text">
+          <dl class="star">
+            <div><dt><b aria-hidden="true">S</b>Situation</dt><dd>Small snacks are harder to handle than boxes. They are about 17 mm wide, break easily, stick to the fingers, can jump away when released, and no two are alike. A low-cost arm adds motors that react late, joints that sag, and no force sensor.</dd></div>
+            <div><dt><b aria-hidden="true">T</b>Task</dt><dd>Find out how delicately such an arm can handle them, and whether it can notice and repair its own mistakes while laying out the shape somebody asks for.</dd></div>
+            <div><dt><b aria-hidden="true">A</b>Action</dt><dd>I trained a camera-based picking policy in MuJoCo. It first copies a hand-written rule, then improves by reinforcement learning. The first version almost never worked on the real arm, so I measured the arm's delay, play and sag, put them into the simulation, and later mixed real recordings into the training. After every snack, the arm looks again and repairs what is missing or out of place.</dd></div>
+            <div><dt><b aria-hidden="true">R</b>Result</dt><dd>From one spoken sentence, the real arm laid out a heart of 12 in 319 seconds without help. It corrected itself five times on the way: three snacks laid again, two replaced. It finished about 8 mm from the ideal shape.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <div class="result">
+            <p class="result-title">The same test for a simple way and the learned one</p>
+            <table class="rt">
+              <thead>
+                <tr><th>Skill</th><th class="n">Simple</th><th class="n">Learned</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Picking up <span class="dim">(400 simulated piles)</span></td><td class="n">75.5%</td><td class="n"><b class="up">88.5%</b></td></tr>
+                <tr><td>Choosing the grasp <span class="dim">(1,000 simulated piles)</span></td><td class="n">89.1%</td><td class="n"><b class="up">92.8%</b></td></tr>
+                <tr><td>Choosing the grasp <span class="dim">(real arm, in turn)</span></td><td class="n">7/11</td><td class="n"><b class="up">13/13</b></td></tr>
+                <tr><td>Finding snacks, F1 <span class="dim">(8 real pictures)</span></td><td class="n">63.5%</td><td class="n"><b class="up">100%</b></td></tr>
+                <tr><td>Finishing a pattern with an unseen number of snacks</td><td class="n">36.8%</td><td class="n"><b class="up">97.5%</b></td></tr>
+              </tbody>
+            </table>
+            <p class="result-note">
+              The real-arm samples are small: one table and one kind of snack. The write-up lists the
+              tries that stopped early and what is not proven.
+            </p>
+          </div>
+          <dl class="spec">
+            <div><dt>Learning</dt><dd>Behaviour cloning from a scripted expert, then PPO in MuJoCo; a grasp-quality network; a denoising network that decides where each snack goes</dd></div>
+            <div><dt>Vision</dt><dd>RF-DETR, pretrained and fine-tuned on 4,000 made-up pictures; camera on the hand</dd></div>
+            <div><dt>Language</dt><dd>Pretrained speech and language models (Qwen, Kokoro) on one laptop, with a searchable memory (RAG)</dd></div>
+            <div><dt>Hardware</dt><dd>SO-101 arm, motors driven through LeRobot</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 Warehouse totes -->
+    <article class="case" id="warehouse">
+      <header class="case-head">
+        <span class="case-no">02</span>
+        <div>
+          <h3 class="case-title"><a href="https://github.com/alina0607/warehouse-tote-picking" target="_blank" rel="noopener">Warehouse Tote Perception</a></h3>
+          <p class="case-kicker">A transformer that outlines the objects in a warehouse tote, faster than Amazon's published CNN and from smaller pictures.</p>
+        </div>
+        <div class="case-links">
+          <a class="link-chip" href="https://github.com/alina0607/warehouse-tote-picking" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </header>
+      <div class="case-body">
+        <div class="case-text">
+          <dl class="star">
+            <div><dt><b aria-hidden="true">S</b>Situation</dt><dd>Before a warehouse robot can pick an object, it has to see where that object ends and the next one begins. The model Amazon published with its ARMBench dataset is a traditional CNN, Mask R-CNN, that works on large pictures.</dd></div>
+            <div><dt><b aria-hidden="true">T</b>Task</dt><dd>Find out whether a newer transformer can recognize objects in a cluttered tote faster, and from smaller pictures, without finding fewer of them.</dd></div>
+            <div><dt><b aria-hidden="true">A</b>Action</dt><dd>I fine-tuned RF-DETR on about 31,000 ARMBench pictures and put both models through one scoring script on the same test pictures. The smallest model fell behind in full totes, so I moved up to the next size, trained on a rented GPU for about $4.</dd></div>
+            <div><dt><b aria-hidden="true">R</b>Result</dt><dd>With a quarter of the pixels, it is 3.6× faster on a laptop, 1.3× faster on an NVIDIA A10, and more accurate: 78.9 against 76.5 mAP50. Identical items packed together remain unsolved, and no robot has used it yet.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <div class="result">
+            <p class="result-title">Same test pictures, same scoring</p>
+            <table class="rt">
+              <thead>
+                <tr><th></th><th class="n">Amazon's CNN</th><th class="n">RF-DETR</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Picture size</td><td class="n">800×956</td><td class="n"><b>432×432</b></td></tr>
+                <tr><td>Time per picture, Apple M5</td><td class="n">268 ms</td><td class="n"><b class="up">75 ms</b></td></tr>
+                <tr><td>Time per picture, NVIDIA A10</td><td class="n">46 ms</td><td class="n"><b class="up">35 ms</b></td></tr>
+                <tr><td>Mixed objects, mAP50</td><td class="n">76.5</td><td class="n"><b class="up">78.9</b></td></tr>
+                <tr><td>Another warehouse <span class="dim">(not trained on)</span></td><td class="n">32.1</td><td class="n"><b class="up">42.4</b></td></tr>
+                <tr><td>Identical objects <span class="dim">(not trained on)</span></td><td class="n">10.1</td><td class="n"><b class="up">22.6</b></td></tr>
+              </tbody>
+            </table>
+            <p class="result-note">One training run per model. RF-DETR also starts from more recent pretraining, so this shows which model does better, not why.</p>
+          </div>
+        </div>
+      </div>
+      <figure class="figure case-wide">
+        <div class="plate"><img src="images/tote-segmentation.webp" loading="lazy" width="1677" height="495" alt="The same full tote three times: 33 labelled objects, 26 found by Amazon's Mask R-CNN and 17 found by RF-DETR Medium, each object outlined in its own colour"></div>
+        <figcaption>The first test picture with at least 16 labelled objects, not picked by score. Very full totes stay hard for both models. Picture: ARMBench, Amazon.com, Inc., CC BY 4.0, outlines added.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 03 BidGPT -->
+    <article class="case" id="bidgpt">
+      <header class="case-head">
+        <span class="case-no">03</span>
         <div>
           <h3 class="case-title"><a href="sell-anything.html">BidGPT</a></h3>
           <p class="case-kicker">A language model I built and trained from scratch. It plays a whole room of buyers: each one hears the seller, reasons from their own life, and moves their offer.</p>
@@ -204,19 +312,12 @@
       </header>
       <div class="case-body">
         <div class="case-text">
-          <p>
-            BidGPT is the buyer model inside <em>Sell Anything</em>, a game with its own C++ engine. The
-            player sells a cat by typing free answers; every buyer carries a persona card (allergic, works
-            long hours, wants a cat in excellent health) and the same answer pushes each of them a
-            different way. In the round below, I typed the seller's answer; all four buyers are the model.
-          </p>
-          <p>
-            I wrote the whole stack: the SentencePiece tokenizer, a Llama-style decoder, pre-training on
-            1.28B tokens, and fine-tuning on a seven-task negotiation corpus checked line by line against
-            the game's pricing rules. When the model misread a phrase, I traced the cause to the training
-            data and fixed the data, never the output, then measured the change on sales the model had
-            never seen.
-          </p>
+          <dl class="star">
+            <div><dt><b aria-hidden="true">S</b>Situation</dt><dd><em>Sell Anything</em>, a game with its own C++ engine, asks the player to sell a cat by typing free answers. Every buyer carries a persona card (allergic, works long hours, wants a cat in excellent health), so the same answer should push each of them a different way.</dd></div>
+            <div><dt><b aria-hidden="true">T</b>Task</dt><dd>Build the language model that plays the whole room: every buyer hears the answer, reasons from their own life and moves their offer in the right direction.</dd></div>
+            <div><dt><b aria-hidden="true">A</b>Action</dt><dd>I wrote the whole stack: the SentencePiece tokenizer, a Llama-style decoder, pre-training on 1.28B tokens, and fine-tuning on a seven-task negotiation corpus checked line by line against the game's pricing rules. When the model misread a phrase, I traced the cause to the training data and fixed the data, never the output.</dd></div>
+            <div><dt><b aria-hidden="true">R</b>Result</dt><dd>Offers move the right way 91% of the time in two replayed sales, up from 57% two versions earlier, and 81.8% of the time on sales the model had never seen.</dd></div>
+          </dl>
           <dl class="spec">
             <div><dt>Model</dt><dd>Decoder-only transformer, 71M parameters: RMSNorm, RoPE, SwiGLU, grouped-query attention, KV cache</dd></div>
             <div><dt>Pre-train</dt><dd>1.28B tokens of FineWeb-Edu on one A100, with a SentencePiece tokenizer trained for it</dd></div>
@@ -250,10 +351,10 @@
       </figure>
     </article>
 
-    <!-- 02 Brush GPT -->
+    <!-- 04 Brush GPT -->
     <article class="case" id="brush-gpt">
       <header class="case-head">
-        <span class="case-no">02</span>
+        <span class="case-no">04</span>
         <div>
           <h3 class="case-title"><a href="https://github.com/alina0607/brush-gpt" target="_blank" rel="noopener">Brush GPT</a></h3>
           <p class="case-kicker">An encoder-decoder transformer that paints cat portraits one brush stroke at a time.</p>
@@ -264,17 +365,12 @@
       </header>
       <div class="case-body">
         <div class="case-text">
-          <p>
-            Pixel generators make pretty images, but they cannot be watched stroke by stroke or edited
-            one part at a time. Brush GPT writes a painting the way a painter works: a sketch first, then
-            the big shapes, then eyes, fur and whiskers. Each stroke is a token with a position, size,
-            angle, colour and opacity, conditioned on coat colour, pattern and each eye's colour.
-          </p>
-          <p>
-            No stroke-level dataset of cat paintings exists, so I built one: a differentiable painter that
-            fits parametric brush strokes to photos by gradient descent, in seven stages. A second,
-            decoder-only model repaints each eye in an eye-centred frame as a learned stage in a cascade.
-          </p>
+          <dl class="star">
+            <div><dt><b aria-hidden="true">S</b>Situation</dt><dd>Pixel generators make pretty images, but they cannot be watched stroke by stroke or edited one part at a time. No stroke-level dataset of cat paintings exists.</dd></div>
+            <div><dt><b aria-hidden="true">T</b>Task</dt><dd>Train a model that paints the way a painter works, a sketch first, then the big shapes, then eyes, fur and whiskers, and that follows the coat colour, pattern and eye colours it is asked for.</dd></div>
+            <div><dt><b aria-hidden="true">A</b>Action</dt><dd>I built the dataset with a differentiable painter that fits parametric brush strokes to photos by gradient descent, in seven stages. An encoder-decoder transformer then writes each stroke as a token with a position, size, angle, colour and opacity. A second, decoder-only model repaints each eye in an eye-centred frame.</dd></div>
+            <div><dt><b aria-hidden="true">R</b>Result</dt><dd>On held-out cats, the eye model raised correctly read eye colours from 10 to 24 of 54, and the whole-face model gets the coat colour right in 22 of 25. It is not yet as good as the data painter.</dd></div>
+          </dl>
           <dl class="spec">
             <div><dt>Models</dt><dd>Encoder-decoder with cross-attention, 33.1M parameters (whole face) · decoder-only GPT, 19.1M (eyes)</dd></div>
             <div><dt>Sequence</dt><dd>5,500 to 8,800 tokens per painting; grammar-constrained sampling keeps every stroke well-formed</dd></div>
@@ -311,10 +407,10 @@
       </figure>
     </article>
 
-    <!-- 03 Photo-to-painting + landmarks -->
+    <!-- 05 Photo-to-painting + landmarks -->
     <article class="case" id="dataset">
       <header class="case-head">
-        <span class="case-no">03</span>
+        <span class="case-no">05</span>
         <div>
           <h3 class="case-title"><a href="https://github.com/alina0607/photo-to-painting-dataset" target="_blank" rel="noopener">Photo-to-Painting Dataset</a></h3>
           <p class="case-kicker">The data pipeline behind Brush GPT, with a self-supervised landmark model at its front.</p>
@@ -326,17 +422,12 @@
       </header>
       <div class="case-body">
         <div class="case-text">
-          <p>
-            A generative model is only as good as what it is shown. This pipeline turns 15,512 cat photos
-            from two public datasets into aligned, filtered training inputs: one dataset has hand-placed
-            landmarks but small, loosely framed faces; the other has sharp faces and no labels at all.
-          </p>
-          <p>
-            To bridge them I trained a Vision Transformer as a masked autoencoder on unlabeled faces
-            from both, then fine-tuned it for nine landmarks with a ViTPose-style heat-map head. Photos
-            are then filtered per modeled part, and near-duplicates are grouped so copies can never sit on
-            both sides of a train/test split.
-          </p>
+          <dl class="star">
+            <div><dt><b aria-hidden="true">S</b>Situation</dt><dd>Brush GPT needs aligned, clean cat faces. Of the two public datasets, one has hand-placed landmarks but small, loosely framed faces; the other has sharp faces and no labels at all.</dd></div>
+            <div><dt><b aria-hidden="true">T</b>Task</dt><dd>Turn 15,512 photos from both into aligned, filtered training inputs, without copies of a photo on both sides of a train/test split.</dd></div>
+            <div><dt><b aria-hidden="true">A</b>Action</dt><dd>I trained a Vision Transformer as a masked autoencoder on unlabeled faces from both datasets, then fine-tuned it for nine landmarks with a ViTPose-style heat-map head. Photos are then filtered per modeled part, and near-duplicates are grouped.</dd></div>
+            <div><dt><b aria-hidden="true">R</b>Result</dt><dd>Pre-training cut landmark failures on 1,000 held-out faces from 21.4% to 12.2%, with the same model and schedule. The sharp, unlabeled photos now have landmarks too.</dd></div>
+          </dl>
           <dl class="spec">
             <div><dt>Landmarks</dt><dd>ViT with MAE pre-training on 13,061 unlabeled faces, integral-regression heat maps for nine points</dd></div>
             <div><dt>Quality</dt><dd>Geometry rules per part, plus an eye-quality classifier on frozen CLIP features and measured eye statistics: 0.890 ROC AUC on 435 hand-labeled cats, five-fold</dd></div>
@@ -366,10 +457,10 @@
       </div>
     </article>
 
-    <!-- 04 TIGER vs SASRec -->
+    <!-- 06 TIGER vs SASRec -->
     <article class="case" id="recsys">
       <header class="case-head">
-        <span class="case-no">04</span>
+        <span class="case-no">06</span>
         <div>
           <h3 class="case-title"><a href="https://github.com/alina0607/tiger-vs-sasrec" target="_blank" rel="noopener">TIGER vs. SASRec</a></h3>
           <p class="case-kicker">Two sequential recommenders on the same data, inside a pipeline built to be reproduced.</p>
@@ -381,21 +472,16 @@
       </header>
       <div class="case-body">
         <div class="case-text">
-          <p>
-            A reproduction study on Amazon Beauty, chosen because the TIGER paper reports both models
-            there under the same full-ranking evaluation, so my numbers can sit next to published ones.
-            SASRec scores every item; TIGER writes the next item's Semantic ID one code at a time.
-          </p>
-          <p>
-            The pipeline is as much the point as the models. A metaclass registry, abstract base classes
-            and the template-method pattern keep evaluation out of any model's reach. Typed decorators,
-            a <code>ContextVar</code> run log and a restorable seeding context make each run repeatable.
-          </p>
+          <dl class="star">
+            <div><dt><b aria-hidden="true">S</b>Situation</dt><dd>SASRec scores every item; TIGER writes the next item's Semantic ID one code at a time. The TIGER paper reports both on Amazon Beauty under the same full-ranking evaluation, so my numbers can sit next to published ones.</dd></div>
+            <div><dt><b aria-hidden="true">T</b>Task</dt><dd>Reproduce both models on the same data, inside a pipeline where every run can be repeated and no model can touch its own evaluation.</dd></div>
+            <div><dt><b aria-hidden="true">A</b>Action</dt><dd>A metaclass registry, abstract base classes and the template-method pattern keep evaluation out of any model's reach. Typed decorators, a <code>ContextVar</code> run log and a restorable seeding context make each run repeatable.</dd></div>
+            <div><dt><b aria-hidden="true">R</b>Result</dt><dd>My SASRec reaches 0.0539 Recall@10, against 0.0605 in the paper and 0.0115 for a popularity baseline. Semantic IDs and TIGER are in progress.</dd></div>
+          </dl>
           <dl class="spec">
             <div><dt>Data</dt><dd>22,363 users, 12,101 items, leave-one-out split, ranking against all items; downloads verified by SHA-256</dd></div>
             <div><dt>Caching</dt><dd>Sentence-T5 embeddings for 12,101 item texts behind a SHA-256 disk cache: 69 s once, then 0.01 s</dd></div>
             <div><dt>CI</dt><dd>pre-commit and GitHub Actions: Ruff, mypy, pytest, locked dependencies, and a class diagram that must match the code before a commit lands</dd></div>
-            <div><dt>Status</dt><dd>SASRec and the popularity baseline are done; Semantic IDs and TIGER are in progress</dd></div>
           </dl>
         </div>
         <div>
@@ -414,10 +500,10 @@
       </div>
     </article>
 
-    <!-- 05 Sketch recognition -->
+    <!-- 07 Sketch recognition -->
     <article class="case" id="sketch">
       <header class="case-head">
-        <span class="case-no">05</span>
+        <span class="case-no">07</span>
         <div>
           <h3 class="case-title"><a href="sketch-recognition.html">Sketch Recognition from Scratch</a></h3>
           <p class="case-kicker">A CNN over all 345 Quick, Draw! categories, shipped as the vision half of the game.</p>
@@ -429,16 +515,12 @@
       </header>
       <div class="case-body">
         <div class="case-text">
-          <p>
-            A model is only as good as the match between what it trained on and what it sees in use.
-            Player strokes are rasterized exactly the way Quick, Draw! made its bitmaps, down to the
-            Ramer–Douglas–Peucker simplification, and reproduce the official images with a pixel
-            correlation of 0.996.
-          </p>
-          <p>
-            The game shows the top three guesses and lets the player pick, so top-3 is the number that
-            matters in play.
-          </p>
+          <dl class="star">
+            <div><dt><b aria-hidden="true">S</b>Situation</dt><dd>In <em>Sell Anything</em>, players draw, and the game has to say what the drawing shows. A model is only as good as the match between what it trained on and what it sees in use.</dd></div>
+            <div><dt><b aria-hidden="true">T</b>Task</dt><dd>Recognize player drawings across all 345 Quick, Draw! categories. The game shows the top three guesses and lets the player pick, so top-3 is the number that matters in play.</dd></div>
+            <div><dt><b aria-hidden="true">A</b>Action</dt><dd>I trained a CNN from scratch on 4.8M drawings. Player strokes are rasterized exactly the way Quick, Draw! made its bitmaps, down to the Ramer–Douglas–Peucker simplification, and reproduce the official images with a pixel correlation of 0.996.</dd></div>
+            <div><dt><b aria-hidden="true">R</b>Result</dt><dd>87.6% top-3 and 72.4% top-1 accuracy on 172,500 drawings never seen in training.</dd></div>
+          </dl>
           <dl class="spec">
             <div><dt>Model</dt><dd>VGG-style CNN with BatchNorm and dropout, about 1.9M parameters</dd></div>
             <div><dt>Data</dt><dd>4.8M training drawings across 345 classes, GPU-side augmentation</dd></div>
@@ -487,11 +569,12 @@
         </a>
         <div class="tile-body">
           <h3><a href="ue5-traffic.html">Spline-Based Traffic Simulation</a></h3>
-          <p>
-            A road network of splines and junctions with A* route planning, lane changes, overtaking and
-            look-ahead pursuit steering. A 3D grid hash cut startup junction checks from about 400 million
-            to 1 million, and a binary min-heap replaced the linear scan of A*'s open set.
-          </p>
+          <dl class="star star-sm">
+            <div><dt><b aria-hidden="true">S</b>Situation</dt><dd>A city full of traffic in Unreal Engine 5, on a road network of splines and junctions.</dd></div>
+            <div><dt><b aria-hidden="true">T</b>Task</dt><dd>Let 100+ vehicles plan routes, change lanes and overtake in real time.</dd></div>
+            <div><dt><b aria-hidden="true">A</b>Action</dt><dd>A* route planning, look-ahead pursuit steering, a 3D grid hash for junction checks, and a binary min-heap in place of the linear scan of A*'s open set.</dd></div>
+            <div><dt><b aria-hidden="true">R</b>Result</dt><dd>Startup junction checks fell from about 400 million to 1 million.</dd></div>
+          </dl>
           <div class="tile-stats">
             <div><b>100+</b>simulated vehicles</div>
             <div><b>400×</b>fewer distance checks</div>
@@ -511,11 +594,12 @@
         </a>
         <div class="tile-body">
           <h3><a href="https://alina0607.github.io/Multiplay-xr-architecture/xr_architecture_alina_chuang.html" target="_blank" rel="noopener">Multiplayer XR Architecture</a></h3>
-          <p>
-            An interactive diagram of 47 classes across five layers of a multiplayer XR system in Unity and
-            Photon Fusion. Local full-body control is separated from networked avatar sync, transform ownership is
-            explicit, and one hand/object contract covers grab, equip and ride.
-          </p>
+          <dl class="star star-sm">
+            <div><dt><b aria-hidden="true">S</b>Situation</dt><dd>A multiplayer XR system in Unity and Photon Fusion grew to 47 classes.</dd></div>
+            <div><dt><b aria-hidden="true">T</b>Task</dt><dd>Make its structure clear enough to explore: who owns which object, and when.</dd></div>
+            <div><dt><b aria-hidden="true">A</b>Action</dt><dd>An interactive diagram across five layers. It separates local full-body control from networked avatar sync and makes transform ownership explicit.</dd></div>
+            <div><dt><b aria-hidden="true">R</b>Result</dt><dd>One hand/object contract covers grab, equip and ride.</dd></div>
+          </dl>
           <div class="tile-stats">
             <div><b>47</b>classes, 5 layers</div>
             <div><b>12</b>concurrent players on Quest 2</div>
@@ -532,12 +616,12 @@
         <div class="tile-body">
           <p class="eyebrow">Developer tool</p>
           <h3><a href="https://github.com/alina0607/cartograph" target="_blank" rel="noopener">Cartograph</a></h3>
-          <p>
-            Reads a project's source and draws its classes on a canvas you arrange by hand, resolving six
-            UML relationships from how a type is actually used: owned, held or only referenced. A Python
-            extractor emits a deterministic JSON seed; a TypeScript and SVG app renders it. It draws the
-            class diagram that CI keeps in sync for TIGER vs. SASRec.
-          </p>
+          <dl class="star star-sm">
+            <div><dt><b aria-hidden="true">S</b>Situation</dt><dd>Class diagrams drawn by hand go out of date as soon as the code changes.</dd></div>
+            <div><dt><b aria-hidden="true">T</b>Task</dt><dd>Draw a project's classes from its source, on a canvas you arrange by hand.</dd></div>
+            <div><dt><b aria-hidden="true">A</b>Action</dt><dd>A Python extractor resolves six UML relationships from how a type is actually used (owned, held or only referenced) and emits a deterministic JSON seed. A TypeScript and SVG app renders it.</dd></div>
+            <div><dt><b aria-hidden="true">R</b>Result</dt><dd>It draws the class diagram that CI keeps in sync for TIGER vs. SASRec.</dd></div>
+          </dl>
           <div class="tile-links">
             <a href="https://github.com/alina0607/cartograph" target="_blank" rel="noopener">GitHub ↗</a>
             <a href="https://alina0607.github.io/tiger-vs-sasrec/classes.html" target="_blank" rel="noopener">See it running ↗</a>
@@ -550,11 +634,12 @@
         <div class="tile-body">
           <p class="eyebrow">Where it started</p>
           <h3><a href="ai-detector.html">AI Image Detector</a></h3>
-          <p>
-            A real-versus-generated image classifier on CIFAKE. First a multilayer perceptron in plain NumPy
-            with hand-written forward pass, backpropagation and gradient descent; then three CNN versions in
-            PyTorch, each one closing the train/test gap left by the last.
-          </p>
+          <dl class="star star-sm">
+            <div><dt><b aria-hidden="true">S</b>Situation</dt><dd>Generated images are hard to tell from real ones.</dd></div>
+            <div><dt><b aria-hidden="true">T</b>Task</dt><dd>Classify real versus generated images on CIFAKE, starting without any framework.</dd></div>
+            <div><dt><b aria-hidden="true">A</b>Action</dt><dd>First a multilayer perceptron in plain NumPy with hand-written forward pass, backpropagation and gradient descent; then three CNN versions in PyTorch, each closing the train/test gap left by the last.</dd></div>
+            <div><dt><b aria-hidden="true">R</b>Result</dt><dd>96.47% test accuracy.</dd></div>
+          </dl>
           <div class="tile-stats">
             <div><b>96.47%</b>test accuracy</div>
             <div><b>100K</b>training images</div>
@@ -710,6 +795,7 @@
       <dl class="kv" id="skills">
         <div><dt>Language models</dt><dd>Decoder-only and encoder-decoder transformers, pre-training from scratch, supervised fine-tuning, SentencePiece, KV cache, grouped-query attention, RoPE, SwiGLU</dd></div>
         <div><dt>Vision &amp; generative</dt><dd>CNNs, Vision Transformers, masked-autoencoder pre-training, differentiable rendering, autoregressive image generation, classifier-free guidance</dd></div>
+        <div><dt>Robot learning</dt><dd>Reinforcement learning (PPO), behaviour cloning, sim-to-real transfer, MuJoCo, LeRobot, SO-101 arm, RF-DETR instance segmentation</dd></div>
         <div><dt>Evaluation</dt><dd>Held-out evaluation, multi-seed ablations, controlled A/B tests, regression testing, train/test leakage prevention, statistical analysis</dd></div>
         <div><dt>ML engineering</dt><dd>Python, PyTorch, CUDA training on A100 and T4, NumPy, SQL, CI/CD, Docker, Git</dd></div>
         <div><dt>Systems &amp; XR</dt><dd>C++, Unreal Engine 5, Unity (C#), Photon Fusion, dedicated-server multiplayer, hand-tracked VR</dd></div>
@@ -789,6 +875,24 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
     els.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
   })();
+</script>
+<script>
+  // The film loads from YouTube only after a click. Without scripts, the picture is a plain link.
+  document.querySelectorAll('[data-youtube]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      var player = document.createElement('iframe');
+      player.className = 'film';
+      player.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.youtube + '?autoplay=1&rel=0';
+      player.title = 'Film of the real robot arm';
+      player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.allowFullscreen = true;
+      link.replaceWith(player);
+      player.focus();
+    });
+  });
 </script>
 </body>
 </html>
